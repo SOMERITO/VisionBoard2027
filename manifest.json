@@ -1,0 +1,11 @@
+{
+  "name": "Vision Board 2027",
+  "short_name": "Vision 2027",
+  "description": "Tu espacio personal para diseñar y ejecutar tu 2027.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#f4f1e9",
+  "icons": []
+}
