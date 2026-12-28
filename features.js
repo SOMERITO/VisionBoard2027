@@ -147,17 +147,48 @@ function renderFinance(){
  '<div class="card section-space">'+cardTitle("Movimientos del mes","REGISTRO FINANCIERO")+'<div class="inline-actions mb-12"><button class="btn btn-small" data-ext-action="new-transaction">Añadir movimiento</button><button class="btn btn-secondary btn-small" data-ext-action="new-debt">Añadir deuda</button></div>'+rows+'</div>'+
  '<div class="grid grid-2 section-space"><div class="card">'+cardTitle("Suscripciones y pagos","GASTOS RECURRENTES",'<button class="link-btn" data-ext-action="new-subscription">Añadir →</button>')+subscriptions+'</div><div class="card">'+cardTitle("Deudas pendientes","COMPROMISOS FINANCIEROS")+(f.debts.length?f.debts.map(b=>'<div class="goal-row"><div><strong>'+esc(b.name)+'</strong><div class="goal-meta">'+esc(b.note||"")+'</div></div><div class="inline-actions">'+money(b.amount)+'<button class="delete-btn" data-ext-delete="debts" data-id="'+b.id+'">×</button></div></div>').join(""):emptyState("Sin deudas registradas","Añade compromisos para seguir su saldo."))+'</div></div>';
 }
+function visionBoardMarkup(editable=true){
+ const images=(state.vision.images||[]).slice(),quotes=(data().visionBoard.quotes||[]).slice();
+ const items=images.concat(quotes).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+ const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
+ return items.map((item,index)=>{
+  const rotation=rotations[index%rotations.length],order=editable?(Number(item.order)||0):index;
+  if(Object.prototype.hasOwnProperty.call(item,"data")){
+   const size=["small","medium","large"].includes(item.size)?item.size:"medium",label=item.caption||item.name||item.category||"Mi visión";
+   return '<article class="vision-tile collage-'+size+'" '+(editable?'draggable="true" data-board-item="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg">'+
+    '<button type="button" class="vision-image-open" data-ext-action="preview-vision-image" data-id="'+esc(item.id)+'" aria-label="Ver fotografía completa: '+esc(item.name||label)+'"><img src="'+item.data+'" alt="'+esc(item.name||"Imagen de visión")+'"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
+    '<div class="vision-tile-caption">'+esc(label)+'</div>'+
+    (editable?'<button class="size-toggle" data-ext-action="cycle-image-size" data-id="'+esc(item.id)+'">Tamaño</button><button class="size-toggle vision-category-toggle" data-ext-action="categorize-image" data-id="'+esc(item.id)+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+esc(item.id)+'" aria-label="Eliminar fotografía">×</button>':"")+
+   '</article>';
+  }
+  return '<article class="vision-quote collage-medium" '+(editable?'draggable="true" data-board-quote="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg"><div class="vision-quote-cat">'+esc(item.category||"Mi visión")+'</div><p>'+esc(item.text)+'</p>'+(editable?'<button class="delete-btn" data-ext-delete-quote="'+esc(item.id)+'">Eliminar</button>':"")+'</article>';
+ }).join("");
+}
+function openVisionBoard(){
+ const images=state.vision.images||[],quotes=data().visionBoard.quotes||[],node=document.createElement("div");
+ node.className="vision-board-fullscreen";
+ node.innerHTML='<div class="vision-board-fullscreen-panel" role="dialog" aria-modal="true" aria-label="Vision board completo">'+
+  '<header class="vision-board-fullscreen-header"><div><div class="eyebrow">TU TABLERO VISUAL · 2027</div><h2>La vida que quieres construir.</h2><p>'+images.length+' fotografías · '+quotes.length+' frases</p></div><button class="vision-board-close" type="button" data-ext-action="close-full-board" aria-label="Cerrar vision board">×</button></header>'+
+  '<div class="vision-board-fullscreen-body"><div class="vision-board-grid vision-board-grid-full">'+visionBoardMarkup(false)+'</div></div></div>';
+ node.addEventListener("click",event=>{if(event.target===node)node.remove();});
+ document.body.appendChild(node);node.querySelector("[data-ext-action='close-full-board']")?.focus();
+}
+function openVisionImage(id){
+ const item=(state.vision.images||[]).find(image=>image.id===id);if(!item)return;
+ const viewer=document.createElement("div");viewer.className="vision-image-viewer";
+ viewer.innerHTML='<button type="button" class="vision-image-close" data-ext-action="close-vision-image" aria-label="Cerrar fotografía">×</button><figure><img src="'+item.data+'" alt="'+esc(item.name||"Fotografía de mi vision board")+'"><figcaption>'+esc(item.caption||item.name||item.category||"Mi visión")+'</figcaption></figure>';
+ viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.remove();});
+ document.body.appendChild(viewer);viewer.querySelector(".vision-image-close")?.focus();
+}
 function renderVision(){
- const v=state.vision,d=data(),quotes=(d.visionBoard.quotes||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
- const images=(v.images||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
- const tiles=images.map(img=>'<article class="vision-tile '+esc(img.size||"medium")+'" draggable="true" data-board-item="'+img.id+'"><img src="'+img.data+'" alt="'+esc(img.name||"Imagen de visión")+'"><div class="vision-tile-caption">'+esc(img.caption||img.name||img.category||"Mi visión")+'</div><button class="size-toggle" data-ext-action="cycle-image-size" data-id="'+img.id+'">Tamaño</button><button class="size-toggle" data-ext-action="categorize-image" data-id="'+img.id+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+img.id+'" aria-label="Eliminar fotografía">×</button></article>').join("");
- const quoteTiles=quotes.map(q=>'<article class="vision-quote" draggable="true" data-board-quote="'+q.id+'"><div class="vision-quote-cat">'+esc(q.category||"Mi visión")+'</div><p>'+esc(q.text)+'</p><button class="delete-btn" data-ext-delete-quote="'+q.id+'">Eliminar</button></article>').join("");
+ const v=state.vision,d=data(),quotes=(d.visionBoard.quotes||[]).slice(),images=(v.images||[]).slice(),hasBoard=images.length+quotes.length>0;
+ const boardAction=hasBoard?'<button class="btn btn-secondary btn-small vision-fullscreen-trigger" data-ext-action="open-full-board">'+icon("image")+' Ver vision board completo</button>':"";
  return pageHead("01 · DIRECCIÓN","La vida que quieres construir.","Tu tablero visual es tu espacio para adjuntar fotografías, guardar frases y representar la vida que quieres construir.")+
  '<div class="vision-upload-hero"><div class="vision-upload-copy"><div class="eyebrow">TU TABLERO VISUAL</div><h2>Empieza por tus fotografías.</h2><p>Sube imágenes desde tu celular, tablet o computadora. Puedes elegir varias a la vez, arrastrarlas aquí o pegarlas desde el portapapeles.</p><div class="vision-upload-count">'+images.length+' '+(images.length===1?"fotografía añadida":"fotografías añadidas")+'</div></div><button class="btn vision-upload-button" data-ext-action="pick-vision-images">'+icon("image")+' Adjuntar fotos</button></div>'+
  '<input id="board-image-input" class="visually-hidden-input" type="file" accept="image/*" multiple aria-label="Seleccionar fotografías para mi vision board">'+
  '<div class="vision-photo-dropzone" id="vision-photo-dropzone" tabindex="0" role="button" aria-label="Adjuntar fotografías al vision board" data-ext-action="pick-vision-images"><div class="vision-drop-icon">'+icon("upload")+'</div><strong>Arrastra tus fotos hasta aquí</strong><span>O toca para elegir desde tu galería, archivos o cámara.</span><span class="btn btn-secondary">Elegir fotografías</span><small>Formatos de imagen habituales · Puedes seleccionar varias fotografías</small></div>'+
  '<div class="grid grid-2 section-space"><div class="card">'+cardTitle("Mi visión en palabras","NORTE PERSONAL")+'<p class="serif" style="font-size:20px;line-height:1.55;margin:0">'+(v.description?esc(v.description):"Todavía no has escrito tu visión. Cuéntate cómo quieres que sea tu vida al cerrar 2027.")+'</p><div class="divider"></div><div class="form-grid"><div><div class="card-kicker">MI PALABRA</div><strong class="serif">'+esc(v.word||"Por definir")+'</strong></div><div><div class="card-kicker">MI PRINCIPIO CLAVE</div><strong class="serif">'+esc(v.oneThing||"Por definir")+'</strong></div></div><button class="btn btn-secondary btn-small mt-18" data-action="edit-vision">Editar declaración</button></div><div class="card">'+cardTitle("También puedes añadir frases","TUS RECORDATORIOS")+'<p class="form-note">Combina fotografías con frases cortas que te recuerden por qué elegiste esta dirección.</p><div class="inline-actions mt-18"><button class="btn btn-secondary btn-small" data-ext-action="new-quote">'+icon("plus")+' Añadir frase</button><button class="btn btn-secondary btn-small" data-ext-action="export-board">Exportar tablero PNG</button></div></div></div>'+
- '<div class="card section-space">'+cardTitle("Mi colección visual","FOTOGRAFÍAS Y FRASES")+(images.length+quotes.length?'<span class="pill">'+(images.length+quotes.length)+' elementos</span>':"")+(images.length||quotes.length?'<div class="vision-board-grid mt-18" id="vision-board">'+tiles+quoteTiles+'</div>':emptyState("Tu tablero todavía está vacío","Pulsa «Adjuntar fotos» arriba para elegir fotografías desde tu dispositivo. También puedes añadir una frase para comenzar."))+'</div>'+
+ '<div class="card section-space vision-collection-card">'+cardTitle("Mi colección visual","FOTOGRAFÍAS Y FRASES",boardAction)+(hasBoard?'<span class="pill">'+(images.length+quotes.length)+' elementos</span>':"")+(hasBoard?'<div class="vision-board-grid mt-18" id="vision-board">'+visionBoardMarkup(true)+'</div>':emptyState("Tu tablero todavía está vacío","Pulsa «Adjuntar fotos» arriba para elegir fotografías desde tu dispositivo. También puedes añadir una frase para comenzar."))+'</div>'+
  '<div class="card section-space" data-vision-declaration>'+cardTitle("Declaración completa","VISIÓN, ESTÁNDARES Y NO NEGOCIABLES")+'<form data-form="vision"><div class="form-grid">'+field("Describe tu vida al 31 de diciembre de 2027","description",v.description,{type:"textarea",full:true})+field("Mi palabra para el año","word",v.word)+field("La única cosa que facilita lo demás","oneThing",v.oneThing)+field("Lo que aprendí en 2026","lessons",v.lessons,{type:"textarea"})+field("Mis nuevos estándares","standards",v.standards,{type:"textarea"})+field("Mis no negociables","nonNegotiables",v.nonNegotiables,{type:"textarea"})+'</div>'+formActions("Guardar mi visión")+'</form></div>';
 }
 function renderMore(){
@@ -358,6 +389,10 @@ function renderWeeklyEnhanced(){
 function handleExtAction(action,target){
  const d=data();
  if(action==="close"){const n=$(".modal-backdrop");if(n)n.remove();}
+ else if(action==="open-full-board")openVisionBoard();
+ else if(action==="close-full-board")$(".vision-board-fullscreen")?.remove();
+ else if(action==="preview-vision-image")openVisionImage(target.dataset.id);
+ else if(action==="close-vision-image")$(".vision-image-viewer")?.remove();
  else if(action==="pick-vision-images")$("#board-image-input")?.click();
  else if(action==="new-transaction")openAddTransaction();
  else if(action==="new-budget")openBudget();
@@ -554,4 +589,6 @@ document.addEventListener("keydown",e=>{
 });
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$(".modal-backdrop")?.remove();}});
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$(".vision-image-viewer")?.remove();$(".vision-board-fullscreen")?.remove();}});
 })();
