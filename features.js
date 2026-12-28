@@ -322,7 +322,8 @@ function showVisionCoachStep(index,retry=0){
  },480);
 }
 function startVisionCoach(flow,page=null){
- closeVisionCoach();visionCoachFlow=flow;
+ const resumeAt=visionGuideResumeStep;
+ closeVisionCoach();visionGuideResumeStep=resumeAt;visionCoachFlow=flow;
  if(page&&state.ui.page!==page)api.navigate(page);
  visionCoachTimer=setTimeout(()=>showVisionCoachStep(0),90);
 }
@@ -372,7 +373,7 @@ function visionGuidePhotoFlow(){
 }
 function visionGuideQuoteFlow(){
  return [
-  {selector:'button[data-ext-action="new-quote"]',title:"Abre el formulario de frases",text:"Pulsa «Añadir frase». Puedes escribir un recordatorio breve que te conecte con una meta.",activate:true,buttonLabel:"Abrir formulario"},
+  {selector:'button[data-ext-action="new-quote"]',title:"Abre el formulario de frases",text:"Pulsa «Añadir frase». Puedes escribir un recordatorio breve que te conecte con una meta.",activate:true,skipFlow:true,buttonLabel:"Abrir formulario"},
   guideField("#text","Escribe tu frase","Por ejemplo: «La constancia vale más que la motivación de un día». Elige una frase que de verdad te represente."),
   guideField("#category","Elige una categoría","Selecciona el área a la que pertenece la frase para mantener tus recordatorios organizados."),
   {selector:'form[data-ext-form="quote"] button[type="submit"]',title:"Añade la frase al tablero",text:"Pulsa el botón para guardar tu frase. Aparecerá junto a tus fotografías en el collage.",last:true,dismissOnTargetClick:true}
@@ -382,7 +383,7 @@ function visionGuideCompositionFlow(){
  const flow=[];
  if(document.querySelector(".vision-mix-button"))flow.push({selector:".vision-mix-button",title:"Mezcla tus fotografías",text:"Este botón cambia la distribución de las fotos. Úsalo para separar imágenes de una misma meta y probar otra composición.",activate:true,buttonLabel:"Probar mezcla"});
  if(document.querySelector(".vision-fullscreen-trigger")){
-  flow.push({selector:".vision-fullscreen-trigger",title:"Contempla el tablero completo",text:"Pulsa aquí para ver todas tus fotografías y frases a pantalla completa.",dismissOnTargetClick:true});
+  flow.push({selector:".vision-fullscreen-trigger",title:"Contempla el tablero completo",text:"Pulsa aquí para ver todas tus fotografías y frases a pantalla completa.",activate:true,skipFlow:true,buttonLabel:"Abrir tablero"});
   flow.push({selector:".vision-board-fullscreen .vision-board-close",title:"Cierra la vista completa",text:"Cuando termines de revisar tu collage, cierra esta vista para continuar con el siguiente paso.",isField:false,last:true,dismissOnTargetClick:true});
  }
  if(!flow.length)flow.push({selector:".vision-collection-card",title:"Tu tablero visual",text:"Aquí aparecerán las fotografías y frases. Añade algunas imágenes para probar la composición.",last:true});
@@ -405,7 +406,7 @@ function visionGuideReviewFlow(){
  const flow=[];
  if(document.querySelector('button[data-ext-action="export-board"]'))flow.push({selector:'button[data-ext-action="export-board"]',title:"Exporta tu Vision Board",text:"Este botón descarga una imagen PNG de tu collage para que puedas conservarla o usarla como fondo.",activate:true,buttonLabel:"Exportar PNG"});
  if(document.querySelector(".vision-fullscreen-trigger")){
-  flow.push({selector:".vision-fullscreen-trigger",title:"Revisa el tablero completo",text:"Abre el tablero a pantalla completa para contemplar todas tus imágenes y frases.",dismissOnTargetClick:true});
+  flow.push({selector:".vision-fullscreen-trigger",title:"Revisa el tablero completo",text:"Abre el tablero a pantalla completa para contemplar todas tus imágenes y frases.",activate:true,skipFlow:true,buttonLabel:"Abrir tablero"});
   flow.push({selector:".vision-board-fullscreen .vision-board-close",title:"Regresa al tutorial",text:"Cierra la vista completa para terminar el recorrido y continuar con la pantalla principal.",last:true,dismissOnTargetClick:true});
  }
  if(!flow.length)flow.push({selector:".vision-collection-card",title:"Tu tablero visual",text:"Aquí puedes revisar las imágenes y frases que hayas incorporado.",last:true});
