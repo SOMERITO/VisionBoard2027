@@ -507,6 +507,69 @@ async function addBoardImages(files){
  }
  if(added){await api.save();refresh();toast(added+" "+(added===1?"fotografía añadida":"fotografías añadidas")+" a tu vision board.");}
 }
+
+function extractDraggedImageUrl(dataTransfer){
+ const html=dataTransfer.getData("text/html");
+ if(html){
+  const template=document.createElement("template");
+  template.innerHTML=html;
+  const image=template.content.querySelector("img");
+  const source=image?.getAttribute("src")||image?.getAttribute("data-src");
+  if(source){
+   try{return new URL(source,location.href).href;}catch(error){}
+  }
+ }
+ const uriList=dataTransfer.getData("text/uri-list");
+ if(uriList){
+  const candidate=uriList.split(/\r?\n/).map(line=>line.trim()).find(line=>line&&!line.startsWith("#"));
+  if(candidate)return candidate;
+ }
+ const plain=dataTransfer.getData("text/plain").trim();
+ if(/^https?:\/\/\S+$/i.test(plain)||/^data:image\//i.test(plain))return plain;
+ return "";
+}
+async function addBoardImageUrl(rawUrl){
+ let url;
+ try{
+  if(/^data:image\//i.test(rawUrl))url=rawUrl;
+  else{
+   const parsed=new URL(rawUrl,location.href);
+   if(!["http:","https:"].includes(parsed.protocol))throw new Error("Solo se admiten imágenes web seguras (HTTP o HTTPS).");
+   url=parsed.href;
+  }
+  const response=await fetch(url,{mode:"cors",credentials:"omit"});
+  if(!response.ok)throw new Error("No se pudo descargar la imagen.");
+  const blob=await response.blob();
+  if(!blob.type.startsWith("image/"))throw new Error("El elemento arrastrado no es una imagen.");
+  if(blob.size>20*1024*1024)throw new Error("La imagen supera el límite de 20 MB.");
+  const file=typeof File==="function"?new File([blob],"imagen-arrastrada",{type:blob.type}):blob;
+  await addBoardImages([file]);
+ }catch(fetchError){
+  if(/^data:image\//i.test(url))throw fetchError;
+  // Some websites show images to the browser but block cross-origin downloads.
+  // In that case, keep the original image URL as a local board reference.
+  await new Promise((resolve,reject)=>{
+   const image=new Image();
+   image.onload=resolve;
+   image.onerror=()=>reject(new Error("La página de origen no permite importar esta imagen. Prueba descargándola primero a tu dispositivo."));
+   image.referrerPolicy="no-referrer";
+   image.src=url;
+  });
+  state.vision.images.push({
+   id:uid(),
+   name:"Imagen enlazada",
+   data:url,
+   sourceUrl:url,
+   caption:"",
+   category:"Inspiración",
+   order:state.vision.images.length
+  });
+  await api.save();
+  refresh();
+  toast("Imagen añadida desde su enlace. Para conservarla aunque la página cambie, descárgala y adjúntala desde tu dispositivo.");
+ }
+}
+
 function exportVisionBoard(){
  const board=$("#vision-board");if(!board){toast("No hay tablero para exportar.",true);return;}
  const canvas=document.createElement("canvas");canvas.width=1600;canvas.height=1200;const ctx=canvas.getContext("2d");
@@ -569,15 +632,44 @@ document.addEventListener("change",e=>{
 });
 
 document.addEventListener("dragover",e=>{
- const zone=e.target.closest("#vision-photo-dropzone");if(!zone)return;e.preventDefault();zone.classList.add("is-dragging");
+ if(state.ui.page!=="vision")return;
+ const content=document.querySelector(".content");
+ if(!content||!content.contains(e.target))return;
+ const types=Array.from(e.dataTransfer?.types||[]);
+ const hasImagePayload=types.includes("Files")||types.includes("text/uri-list")||types.includes("text/html");
+ if(!hasImagePayload)return;
+ e.preventDefault();
+ if(e.dataTransfer)e.dataTransfer.dropEffect="copy";
+ document.querySelector(".vision-collection-card")?.classList.add("vision-drop-target");
 });
 document.addEventListener("dragleave",e=>{
- const zone=e.target.closest("#vision-photo-dropzone");if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove("is-dragging");
+ const content=document.querySelector(".content");
+ if(!content||!e.relatedTarget||!content.contains(e.relatedTarget)){
+  document.querySelector(".vision-collection-card")?.classList.remove("vision-drop-target");
+ }
 });
-document.addEventListener("drop",e=>{
- const zone=e.target.closest("#vision-photo-dropzone");if(!zone)return;
- e.preventDefault();e.stopPropagation();zone.classList.remove("is-dragging");
- const files=e.dataTransfer?.files;if(files&&files.length)addBoardImages(files);
+document.addEventListener("drop",async e=>{
+ if(state.ui.page!=="vision")return;
+ const content=document.querySelector(".content");
+ if(!content||!content.contains(e.target))return;
+ const transfer=e.dataTransfer;
+ if(!transfer)return;
+ const files=Array.from(transfer.files||[]).filter(file=>file.type&&file.type.startsWith("image/"));
+ const imageUrl=files.length?"":extractDraggedImageUrl(transfer);
+ if(!files.length&&!imageUrl)return;
+ e.preventDefault();
+ e.stopPropagation();
+ if(typeof e.stopImmediatePropagation==="function")e.stopImmediatePropagation();
+ document.querySelector(".vision-collection-card")?.classList.remove("vision-drop-target");
+ if(files.length){
+  await addBoardImages(files);
+  return;
+ }
+ try{
+  await addBoardImageUrl(imageUrl);
+ }catch(error){
+  toast(error.message||"No se pudo añadir la imagen arrastrada.",true);
+ }
 },true);
 document.addEventListener("paste",e=>{
  if(state.ui.page!=="vision")return;

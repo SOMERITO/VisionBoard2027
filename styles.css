@@ -261,6 +261,31 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
 
 
 
+
+/* Visual feedback when an external photo is dragged over the vision area. */
+.vision-collection-card.vision-drop-target{
+ outline:3px dashed var(--olive);
+ outline-offset:7px;
+ background:rgba(235,232,220,.72);
+}
+.vision-collection-card.vision-drop-target .vision-board-grid{
+ outline:2px dashed rgba(89,101,74,.52);
+ outline-offset:5px;
+}
+.vision-collection-card.vision-drop-target::after{
+ content:"Suelta aquí las imágenes para añadirlas a tu visión";
+ display:block;
+ margin:10px 0 2px;
+ padding:12px;
+ border-radius:10px;
+ background:rgba(89,101,74,.11);
+ color:var(--olive);
+ font-size:13px;
+ font-weight:600;
+ text-align:center;
+ pointer-events:none;
+}
+
 /* True layered vision board: photos overlap on staggered rows instead of forming a gallery. */
 .vision-collection-card{overflow:visible}
 .vision-collection-card .card-title-row{align-items:center;flex-wrap:wrap}
