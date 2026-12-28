@@ -268,7 +268,18 @@ function field(label,name,value,options={}){
 }
 function formActions(label){return '<div class="field-actions"><button type="submit" class="btn">'+label+'</button></div>';}
 function renderVision(){
-  const v=state.vision;
+  const v=state.vision,images=v.images||[];
+  const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
+  const photos=images.map((img,index)=>{
+    const desktopCol=[1,8,15][index%3],desktopRow=1+Math.floor(index/3)*14+(index%3===1?2:0);
+    const mobileCol=index%2===0?1:10,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
+    const tilt=rotations[index%rotations.length];
+    return '<article class="vision-tile collage-item" style="--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:11;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+tilt+'deg">'+
+      '<button type="button" class="vision-image-open" data-action="preview-vision-image" data-image-id="'+img.id+'" aria-label="Ver fotografía completa"><img src="'+img.data+'" alt="Fotografía de mi visión"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
+      '<button class="photo-remove" data-remove-image="'+img.id+'" aria-label="Eliminar fotografía">×</button>'+
+    '</article>';
+  }).join("");
+  const toolbar='<div class="vision-board-toolbar"><button class="btn btn-secondary btn-small" data-action="open-vision-board" '+(images.length?"":"disabled")+'>Ver vision board completo</button><label class="btn btn-small board-add-button">Adjuntar fotografías<input type="file" id="vision-image" accept="image/*" multiple></label></div>';
   return pageTitle("vision")+
   '<form class="card" data-form="vision"><div class="form-grid">'+
     field("Describe tu vida al 31 de diciembre de 2027","description",v.description,{type:"textarea",full:true,placeholder:"Escribe en presente cómo se ve, se siente y funciona tu vida ideal..."})+
@@ -278,10 +289,30 @@ function renderVision(){
     field("Mis nuevos estándares","standards",v.standards,{type:"textarea",placeholder:"Comportamientos y criterios que quiero mantener..."})+
     field("Mis no negociables","nonNegotiables",v.nonNegotiables,{type:"textarea",placeholder:"Lo que protegeré aunque tenga una agenda ocupada..."})+
   '</div>'+formActions("Guardar mi visión")+'</form>'+
-  '<div class="card section-space">'+cardTitle("Imágenes que representan tu visión","TU TABLERO VISUAL")+
-    '<p class="form-note">Añade fotografías que representen lugares, experiencias, sensaciones o resultados que quieras tener presentes. Las imágenes se guardan en este dispositivo.</p>'+
-    '<div class="photo-grid mt-18">'+v.images.map(img=>'<div class="photo-tile"><img src="'+img.data+'" alt="'+escapeHTML(img.name||"Imagen de mi visión")+'"><button class="photo-remove" data-remove-image="'+img.id+'" aria-label="Eliminar imagen">×</button></div>').join("")+
-    '<label class="photo-tile photo-add">'+icon("image")+'<span>Añadir imagen</span><input type="file" id="vision-image" accept="image/*" multiple></label></div></div>';
+  '<div class="card section-space vision-collection-card">'+
+    cardTitle("Imágenes que representan tu visión","TU TABLERO VISUAL",toolbar)+
+    '<p class="form-note">Tus fotografías se colocan como recortes superpuestos en un mismo tablero. Puedes tocar cualquiera para verla completa.</p>'+
+    (images.length?'<div class="vision-board-grid mt-18" id="vision-board">'+photos+'</div>':'<div class="empty mt-18"><strong>Tu tablero todavía está vacío</strong>Añade fotografías para empezar a construir tu collage.</div>')+
+  '</div>';
+}
+function openVisionBoardFullscreen(){
+  const board=$("#vision-board");if(!board)return;
+  const copy=board.cloneNode(true);copy.id="vision-board-full";
+  copy.querySelectorAll(".photo-remove").forEach(button=>button.remove());
+  const overlay=document.createElement("div");overlay.className="vision-board-fullscreen";
+  overlay.innerHTML='<div class="vision-board-fullscreen-panel" role="dialog" aria-modal="true" aria-label="Vision board completo">'+
+    '<header class="vision-board-fullscreen-header"><div><div class="eyebrow">TU TABLERO VISUAL · 2027</div><h2>La vida que quieres construir.</h2><p>'+state.vision.images.length+' fotografías</p></div><button class="vision-board-close" data-action="close-vision-board" aria-label="Cerrar vision board">×</button></header>'+
+    '<div class="vision-board-fullscreen-body"></div></div>';
+  overlay.querySelector(".vision-board-fullscreen-body").appendChild(copy);
+  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+  document.body.appendChild(overlay);overlay.querySelector(".vision-board-close")?.focus();
+}
+function showVisionPhoto(id){
+  const item=(state.vision.images||[]).find(image=>image.id===id);if(!item)return;
+  const overlay=document.createElement("div");overlay.className="vision-image-viewer";
+  overlay.innerHTML='<button class="vision-image-close" data-action="close-vision-photo" aria-label="Cerrar fotografía">×</button><figure><img src="'+item.data+'" alt="Fotografía de mi visión"></figure>';
+  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+  document.body.appendChild(overlay);overlay.querySelector(".vision-image-close")?.focus();
 }
 function renderIdealDay(){
   const d=state.idealDay;
@@ -520,6 +551,12 @@ async function handleClick(event){
     if(action==="export"){exportBackup();return;}
     if(action==="print"){window.print();return;}
     if(action==="import"){ $("#backup-input").click();return;}
+
+    if(action==="open-vision-board"){openVisionBoardFullscreen();return;}
+    if(action==="close-vision-board"){document.querySelector(".vision-board-fullscreen")?.remove();return;}
+    if(action==="preview-vision-image"){showVisionPhoto(button.dataset.imageId);return;}
+    if(action==="close-vision-photo"){document.querySelector(".vision-image-viewer")?.remove();return;}
+    if(action==="pick-vision-images"){$("#vision-image")?.click();return;}
     if(action==="profile"){openModal("profile");return;}
     if(action==="edit-vision"){document.querySelector("[data-vision-declaration]")?.scrollIntoView({behavior:"smooth",block:"start"});return;}
     if(action.startsWith("new-")){openModal(action);return;}
@@ -568,6 +605,8 @@ window.VisionBoard = {
   uid,today,localISO,dateText,monthText,money,escapeHTML,icon,field,formActions,cardTitle,metricCard,progressBar,emptyState,weekDates
 };
 function setupEvents(){
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"){document.querySelector(".vision-image-viewer")?.remove();document.querySelector(".vision-board-fullscreen")?.remove();}});
+
   document.addEventListener("click",handleClick);
   document.addEventListener("submit",event=>{
     const form=event.target.closest("form[data-form]");

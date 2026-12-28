@@ -150,18 +150,20 @@ function renderFinance(){
 function visionBoardMarkup(editable=true){
  const images=(state.vision.images||[]).slice(),quotes=(data().visionBoard.quotes||[]).slice();
  const items=images.concat(quotes).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
- const rotations=[-1.2,1.1,-.7,1.4,-1,.8],layoutSizes=["medium","small","large","small","medium","small","medium","large"];
+ const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
  return items.map((item,index)=>{
-  const rotation=rotations[index%rotations.length],order=editable?(Number(item.order)||0):index,size=layoutSizes[index%layoutSizes.length];
+  const desktopCol=[1,8,15][index%3],desktopRow=1+Math.floor(index/3)*14+(index%3===1?2:0);
+  const mobileCol=index%2===0?1:10,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
+  const rotation=rotations[index%rotations.length];
+  const layout='--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:11;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+rotation+'deg';
   if(Object.prototype.hasOwnProperty.call(item,"data")){
-   const label=item.caption||item.category||"Mi visión";
-   return '<article class="vision-tile collage-'+size+'" '+(editable?'draggable="true" data-board-item="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg">'+
+   return '<article class="vision-tile collage-item" '+(editable?'draggable="true" data-board-item="'+esc(item.id)+'"':"")+' style="'+layout+'">'+
     '<button type="button" class="vision-image-open" data-ext-action="preview-vision-image" data-id="'+esc(item.id)+'" aria-label="Ver fotografía completa"><img src="'+item.data+'" alt="'+esc(item.caption||item.category||"Fotografía de mi visión")+'"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
-    '<div class="vision-tile-caption">'+esc(label)+'</div>'+
+    '<div class="vision-tile-caption">'+esc(item.caption||"")+'</div>'+
     (editable?'<button class="size-toggle vision-category-toggle" data-ext-action="categorize-image" data-id="'+esc(item.id)+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+esc(item.id)+'" aria-label="Eliminar fotografía">×</button>':"")+
    '</article>';
   }
-  return '<article class="vision-quote collage-'+size+'" '+(editable?'draggable="true" data-board-quote="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg"><div class="vision-quote-cat">'+esc(item.category||"Mi visión")+'</div><p>'+esc(item.text)+'</p>'+(editable?'<button class="delete-btn" data-ext-delete-quote="'+esc(item.id)+'">Eliminar</button>':"")+'</article>';
+  return '<article class="vision-quote collage-item" '+(editable?'draggable="true" data-board-quote="'+esc(item.id)+'"':"")+' style="'+layout+'"><div class="vision-quote-cat">'+esc(item.category||"Mi visión")+'</div><p>'+esc(item.text)+'</p>'+(editable?'<button class="delete-btn" data-ext-delete-quote="'+esc(item.id)+'">Eliminar</button>':"")+'</article>';
  }).join("");
 }
 function openVisionBoard(){
