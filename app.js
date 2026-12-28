@@ -33,7 +33,7 @@ const DEFAULT_STATE = {
   reviews: [],
   commitment: "",
   extensions: {},
-  ui: { page:"inicio", habitMonth:"2027-01", weekOffset:0 }
+  ui: { page:"inicio", habitMonth:"2027-01", weekOffset:0, sidebarCollapsed:false }
 };
 
 let state = clone(DEFAULT_STATE);
@@ -97,6 +97,7 @@ const ICONS = {
   chevronLeft:'<path d="m15 18-6-6 6-6"/>',
   chevronRight:'<path d="m9 18 6-6-6-6"/>',
   printer:'<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8L6.9 13l1.4-2.4 1.7.6a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 .9Z"/>'
 };
 function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.grid)+'</svg>';}
@@ -182,16 +183,17 @@ function queueSave(){
   },220);
 }
 function pageTitle(id){const info=PAGE_INFO[id]||(window.VisionBoardExtensions&&window.VisionBoardExtensions.pageInfo&&window.VisionBoardExtensions.pageInfo[id])||PAGE_INFO.inicio;return '<div class="page-head"><div><div class="eyebrow">'+info[0]+'</div><h1 class="page-title">'+info[1]+'</h1><p class="page-description">'+info[2]+'</p></div><div class="date-label">'+new Intl.DateTimeFormat("es-PE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())+'</div></div>';}
-function navButton(item,active){return '<button class="nav-item '+(active?"active":"")+'" data-page="'+item.id+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}
+function navButton(item,active){return '<button class="nav-item '+(active?"active":"")+'" data-page="'+item.id+'" title="'+escapeHTML(item.label)+'" aria-label="'+escapeHTML(item.label)+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}
 function renderShell(){
+  const savedSidebarScroll=$(".sidebar")?$(".sidebar").scrollTop:0;
   const extensionNav=window.VisionBoardExtensions&&window.VisionBoardExtensions.navItems?window.VisionBoardExtensions.navItems:[];
   const side= NAV.map(group=>'<div class="nav-label">'+group.group+'</div><div class="nav-list">'+group.items.map(item=>navButton(item,state.ui.page===item.id)).join("")+'</div>').join("")+
     (extensionNav.length?'<div class="nav-label">TU VIDA EN EQUILIBRIO</div><div class="nav-list">'+extensionNav.map(item=>navButton(item,state.ui.page===item.id)).join("")+'</div>':"");
   const mobileItems=ALL_NAV.concat(extensionNav);
-  const active=mobileItems.find(item=>item.id===state.ui.page)||ALL_NAV[0];
+  const active=mobileItems.find(item=>item.id===state.ui.page)||(state.ui.page==="more"?{label:"Más módulos"}:ALL_NAV[0]);
   const initial=(state.profile.name||"M").trim().charAt(0).toUpperCase()||"M";
   $("#app").innerHTML=
-  '<div class="app-shell">'+
+  '<div class="app-shell '+(state.ui.sidebarCollapsed?"sidebar-collapsed":"sidebar-expanded")+'">'+
     '<aside class="sidebar">'+
       '<div class="brand"><div class="brand-mark">V</div><div><div class="brand-name">Vision Board</div><div class="brand-sub">DOS MIL VEINTISIETE</div></div></div>'+
       side+
@@ -200,7 +202,7 @@ function renderShell(){
       '<div class="sidebar-footer"><div class="avatar">'+escapeHTML(initial)+'</div><div class="user-meta"><strong>'+escapeHTML(state.profile.name||"Mi espacio")+'</strong><span>Mi plan personal · 2027</span></div></div>'+
     '</aside>'+
     '<main class="main">'+
-      '<header class="topbar"><div class="mobile-brand"><b>V</b> Vision Board 2027</div><div class="crumb">MI ESPACIO <span class="muted">/</span> <strong>'+active.label.toUpperCase()+'</strong></div>'+
+      '<header class="topbar"><button class="icon-btn sidebar-toggle" data-action="toggle-sidebar" title="Plegar o desplegar barra lateral" aria-label="Plegar o desplegar barra lateral">'+icon("menu")+'</button><div class="mobile-brand"><b>V</b> Vision Board 2027</div><div class="crumb">MI ESPACIO <span class="muted">/</span> <strong>'+active.label.toUpperCase()+'</strong></div>'+
       '<div class="top-actions"><div class="save-state"><i class="save-dot"></i><span>Guardado en este dispositivo</span></div>'+
       '<button class="icon-btn" data-action="profile" title="Personalizar perfil">'+icon("settings")+'</button>'+
       '<button class="icon-btn" data-action="export" title="Exportar respaldo">'+icon("download")+'</button>'+'<button class="icon-btn" data-action="import" title="Importar respaldo">'+icon("upload")+'</button>'+
@@ -208,9 +210,10 @@ function renderShell(){
       '<section class="content">'+renderPage()+'</section>'+
     '</main>'+
     '<nav class="mobile-bottom">'+
-      mobileItems.map(item=>'<button data-page="'+item.id+'" class="'+(state.ui.page===item.id?"active":"")+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>').join("")+
+      ["inicio","vision","goals","weekly","more"].map(id=>{const item=mobileItems.find(x=>x.id===id)||{id,label:"Más",icon:"grid"};return '<button data-page="'+item.id+'" class="'+(state.ui.page===item.id?"active":"")+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}).join("")+
     '</nav>'+
   '</div>';
+  const newSidebar=$(".sidebar");if(newSidebar)newSidebar.scrollTop=savedSidebarScroll;
 }
 function renderPage(){
   const renderers={inicio:renderDashboard,vision:renderVision,ideal:renderIdealDay,career:renderCareer,finances:renderFinances,goals:renderGoals,weekly:renderWeekly,habits:renderHabits,reviews:renderReviews,commitment:renderCommitment};
@@ -508,15 +511,17 @@ function toggleTask(id){
 }
 async function handleClick(event){
   const page=event.target.closest("[data-page]");
-  if(page){state.ui.page=page.dataset.page;queueSave();renderShell();window.scrollTo({top:0,behavior:"smooth"});return;}
+  if(page){state.ui.page=page.dataset.page;queueSave();renderShell();return;}
   const button=event.target.closest("[data-action]");
   if(button){
     const action=button.dataset.action;
     if(action==="close-modal"){const node=$(".modal-backdrop");if(node)node.remove();return;}
+    if(action==="toggle-sidebar"){state.ui.sidebarCollapsed=!state.ui.sidebarCollapsed;queueSave();renderShell();return;}
     if(action==="export"){exportBackup();return;}
     if(action==="print"){window.print();return;}
     if(action==="import"){ $("#backup-input").click();return;}
     if(action==="profile"){openModal("profile");return;}
+    if(action==="edit-vision"){document.querySelector("[data-vision-declaration]")?.scrollIntoView({behavior:"smooth",block:"start"});return;}
     if(action.startsWith("new-")){openModal(action);return;}
   }
   const taskToggle=event.target.closest("[data-toggle-task]");
@@ -558,7 +563,7 @@ window.VisionBoard = {
   save:async()=>{const ok=await LocalFirstStore.save(state);setSaveState(ok?"Guardado en este dispositivo":"No se pudo guardar");return ok;},
   queueSave,
   render:renderShell,
-  navigate:id=>{state.ui.page=id;renderShell();window.scrollTo({top:0,behavior:"smooth"});},
+  navigate:id=>{state.ui.page=id;renderShell();},
   toast,
   uid,today,localISO,dateText,monthText,money,escapeHTML,icon,field,formActions,cardTitle,metricCard,progressBar,emptyState,weekDates
 };

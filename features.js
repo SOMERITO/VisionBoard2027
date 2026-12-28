@@ -3,6 +3,7 @@
 const api=window.VisionBoard;
 if(!api){console.error("VisionBoard core no disponible");return;}
 const ext=window.VisionBoardExtensions={navItems:[],pageInfo:{},renderers:{}};
+ext.pageInfo.more=["NAVEGACIÓN","Todos tus espacios.","Abre cualquier módulo desde esta pantalla."];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=api.escapeHTML,uid=api.uid,today=api.today,localISO=api.localISO,dateText=api.dateText,monthText=api.monthText,money=api.money,icon=api.icon,field=api.field,formActions=api.formActions,cardTitle=api.cardTitle,metricCard=api.metricCard,progressBar=api.progressBar,emptyState=api.emptyState,toast=api.toast;
 const safeUrl=value=>/^https?:\/\//i.test(String(value||""))?esc(value):"#";
@@ -149,12 +150,43 @@ function renderFinance(){
 function renderVision(){
  const v=state.vision,d=data(),quotes=(d.visionBoard.quotes||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
  const images=(v.images||[]).slice().sort((a,b)=>(a.order||0)-(b.order||0));
- const tiles=images.map(img=>'<article class="vision-tile '+esc(img.size||"medium")+'" draggable="true" data-board-item="'+img.id+'"><img src="'+img.data+'" alt="'+esc(img.name||"Imagen de visión")+'"><div class="vision-tile-caption">'+esc(img.caption||img.name||img.category||"Mi visión")+'</div><button class="size-toggle" data-ext-action="cycle-image-size" data-id="'+img.id+'">Tamaño</button><button class="size-toggle" data-ext-action="categorize-image" data-id="'+img.id+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+img.id+'">×</button></article>').join("");
+ const tiles=images.map(img=>'<article class="vision-tile '+esc(img.size||"medium")+'" draggable="true" data-board-item="'+img.id+'"><img src="'+img.data+'" alt="'+esc(img.name||"Imagen de visión")+'"><div class="vision-tile-caption">'+esc(img.caption||img.name||img.category||"Mi visión")+'</div><button class="size-toggle" data-ext-action="cycle-image-size" data-id="'+img.id+'">Tamaño</button><button class="size-toggle" data-ext-action="categorize-image" data-id="'+img.id+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+img.id+'" aria-label="Eliminar fotografía">×</button></article>').join("");
  const quoteTiles=quotes.map(q=>'<article class="vision-quote" draggable="true" data-board-quote="'+q.id+'"><div class="vision-quote-cat">'+esc(q.category||"Mi visión")+'</div><p>'+esc(q.text)+'</p><button class="delete-btn" data-ext-delete-quote="'+q.id+'">Eliminar</button></article>').join("");
- return pageHead("01 · DIRECCIÓN","La vida que quieres construir.","Tu tablero visual ahora es editable: añade imágenes, frases y categorías, y reorganiza las piezas para ver tu visión completa.")+
- '<div class="grid grid-2"><div class="card">'+cardTitle("Mi visión en palabras","NORTE PERSONAL")+'<p class="serif" style="font-size:20px;line-height:1.55;margin:0">'+(v.description?esc(v.description):"Todavía no has escrito tu visión. Cuéntate cómo quieres que sea tu vida al cerrar 2027.")+'</p><div class="divider"></div><div class="form-grid"><div><div class="card-kicker">MI PALABRA</div><strong class="serif">'+esc(v.word||"Por definir")+'</strong></div><div><div class="card-kicker">MI PRINCIPIO CLAVE</div><strong class="serif">'+esc(v.oneThing||"Por definir")+'</strong></div></div><button class="btn btn-secondary btn-small mt-18" data-page="vision">Editar declaración</button></div><div class="card">'+cardTitle("Construye tu tablero","IMÁGENES Y FRASES")+'<p class="form-note">Añade imágenes que te inspiren y frases que te recuerden el rumbo. Arrastra las tarjetas para cambiar su orden.</p><div class="inline-actions mt-18"><label class="btn btn-small">'+icon("image")+' Añadir fotografías<input id="board-image-input" type="file" accept="image/*" multiple hidden></label><button class="btn btn-secondary btn-small" data-ext-action="new-quote">'+icon("plus")+' Añadir frase</button><button class="btn btn-secondary btn-small" data-ext-action="export-board">Exportar imagen</button></div></div></div>'+
- '<div class="vision-board-grid section-space" id="vision-board">'+(tiles||"")+(quoteTiles||"")+'</div>'+
- '<div class="card section-space">'+cardTitle("Declaración completa","VISIÓN, ESTÁNDARES Y NO NEGOCIABLES")+'<form data-form="vision"><div class="form-grid">'+field("Describe tu vida al 31 de diciembre de 2027","description",v.description,{type:"textarea",full:true})+field("Mi palabra para el año","word",v.word)+field("La única cosa que facilita lo demás","oneThing",v.oneThing)+field("Lo que aprendí en 2026","lessons",v.lessons,{type:"textarea"})+field("Mis nuevos estándares","standards",v.standards,{type:"textarea"})+field("Mis no negociables","nonNegotiables",v.nonNegotiables,{type:"textarea"})+'</div>'+formActions("Guardar mi visión")+'</form></div>';
+ return pageHead("01 · DIRECCIÓN","La vida que quieres construir.","Tu tablero visual es tu espacio para adjuntar fotografías, guardar frases y representar la vida que quieres construir.")+
+ '<div class="vision-upload-hero"><div class="vision-upload-copy"><div class="eyebrow">TU TABLERO VISUAL</div><h2>Empieza por tus fotografías.</h2><p>Sube imágenes desde tu celular, tablet o computadora. Puedes elegir varias a la vez, arrastrarlas aquí o pegarlas desde el portapapeles.</p><div class="vision-upload-count">'+images.length+' '+(images.length===1?"fotografía añadida":"fotografías añadidas")+'</div></div><button class="btn vision-upload-button" data-ext-action="pick-vision-images">'+icon("image")+' Adjuntar fotos</button></div>'+
+ '<input id="board-image-input" class="visually-hidden-input" type="file" accept="image/*" multiple aria-label="Seleccionar fotografías para mi vision board">'+
+ '<div class="vision-photo-dropzone" id="vision-photo-dropzone" tabindex="0" role="button" aria-label="Adjuntar fotografías al vision board" data-ext-action="pick-vision-images"><div class="vision-drop-icon">'+icon("upload")+'</div><strong>Arrastra tus fotos hasta aquí</strong><span>O toca para elegir desde tu galería, archivos o cámara.</span><button type="button" class="btn btn-secondary" data-ext-action="pick-vision-images">Elegir fotografías</button><small>Formatos de imagen habituales · Puedes seleccionar varias fotografías</small></div>'+
+ '<div class="grid grid-2 section-space"><div class="card">'+cardTitle("Mi visión en palabras","NORTE PERSONAL")+'<p class="serif" style="font-size:20px;line-height:1.55;margin:0">'+(v.description?esc(v.description):"Todavía no has escrito tu visión. Cuéntate cómo quieres que sea tu vida al cerrar 2027.")+'</p><div class="divider"></div><div class="form-grid"><div><div class="card-kicker">MI PALABRA</div><strong class="serif">'+esc(v.word||"Por definir")+'</strong></div><div><div class="card-kicker">MI PRINCIPIO CLAVE</div><strong class="serif">'+esc(v.oneThing||"Por definir")+'</strong></div></div><button class="btn btn-secondary btn-small mt-18" data-action="edit-vision">Editar declaración</button></div><div class="card">'+cardTitle("También puedes añadir frases","TUS RECORDATORIOS")+'<p class="form-note">Combina fotografías con frases cortas que te recuerden por qué elegiste esta dirección.</p><div class="inline-actions mt-18"><button class="btn btn-secondary btn-small" data-ext-action="new-quote">'+icon("plus")+' Añadir frase</button><button class="btn btn-secondary btn-small" data-ext-action="export-board">Exportar tablero PNG</button></div></div></div>'+
+ '<div class="card section-space">'+cardTitle("Mi colección visual","FOTOGRAFÍAS Y FRASES")+(images.length+quotes.length?'<span class="pill">'+(images.length+quotes.length)+' elementos</span>':"")+(images.length||quotes.length?'<div class="vision-board-grid mt-18" id="vision-board">'+tiles+quoteTiles+'</div>':emptyState("Tu tablero todavía está vacío","Pulsa «Adjuntar fotos» arriba para elegir fotografías desde tu dispositivo. También puedes añadir una frase para comenzar."))+'</div>'+
+ '<div class="card section-space" data-vision-declaration>'+cardTitle("Declaración completa","VISIÓN, ESTÁNDARES Y NO NEGOCIABLES")+'<form data-form="vision"><div class="form-grid">'+field("Describe tu vida al 31 de diciembre de 2027","description",v.description,{type:"textarea",full:true})+field("Mi palabra para el año","word",v.word)+field("La única cosa que facilita lo demás","oneThing",v.oneThing)+field("Lo que aprendí en 2026","lessons",v.lessons,{type:"textarea"})+field("Mis nuevos estándares","standards",v.standards,{type:"textarea"})+field("Mis no negociables","nonNegotiables",v.nonNegotiables,{type:"textarea"})+'</div>'+formActions("Guardar mi visión")+'</form></div>';
+}
+function renderMore(){
+ const core=[
+  {id:"inicio",label:"Resumen",icon:"grid",description:"Tu panel principal y tus indicadores."},
+  {id:"vision",label:"Mi visión",icon:"sun",description:"Tu tablero de fotografías y visión personal."},
+  {id:"ideal",label:"Mi día ideal",icon:"clock",description:"La rutina cotidiana que quieres construir."},
+  {id:"career",label:"Carrera y proyectos",icon:"briefcase",description:"Metas profesionales y desarrollo."},
+  {id:"finances",label:"Finanzas",icon:"wallet",description:"Ingresos, gastos, presupuestos y ahorros."},
+  {id:"goals",label:"Objetivos anuales",icon:"target",description:"Metas, hitos, tareas y evidencias."},
+  {id:"weekly",label:"Planificador semanal",icon:"calendar",description:"Tus acciones y prioridades por semana."},
+  {id:"habits",label:"Seguimiento de hábitos",icon:"check",description:"Constancia, rachas y recompensas."},
+  {id:"reviews",label:"Revisión mensual",icon:"book",description:"Logros y aprendizajes."},
+  {id:"commitment",label:"Mi compromiso",icon:"feather",description:"Tu promesa personal."}
+ ];
+ const extras=[
+  {id:"calendar",label:"Calendario",icon:"calendar",description:"Vistas mensual, semanal y diaria."},
+  {id:"learning",label:"Aprendizaje",icon:"book",description:"Cursos, habilidades y sesiones de estudio."},
+  {id:"wellness",label:"Bienestar",icon:"sun",description:"Actividad física y descanso."},
+  {id:"journal",label:"Diario personal",icon:"feather",description:"Reflexiones, emociones y gratitud."},
+  {id:"travel",label:"Viajes y experiencias",icon:"image",description:"Destinos y experiencias por vivir."},
+  {id:"milestones",label:"Hitos y logros",icon:"target",description:"Tu historial de momentos importantes."},
+  {id:"evolution",label:"Mi evolución",icon:"trend",description:"Tu balance personal y anual."},
+  {id:"notifications",label:"Recordatorios",icon:"check",description:"Tareas, eventos y pagos por revisar."},
+  {id:"sync",label:"Cuenta y sincronización",icon:"settings",description:"Respaldo y conexión opcional a la nube."}
+ ];
+ const modules=core.concat(extras);
+ return pageHead("NAVEGACIÓN","Todos tus espacios.","En el celular dejamos cinco accesos principales. Aquí tienes el resto de módulos en botones amplios y fáciles de tocar.")+
+ '<div class="more-module-grid">'+modules.map(m=>'<button class="more-module-card" data-page="'+m.id+'"><span class="more-module-icon">'+icon(m.icon)+'</span><span class="more-module-title">'+esc(m.label)+'</span><span class="more-module-description">'+esc(m.description)+'</span>'+icon("arrow")+'</button>').join("")+'</div>';
 }
 function renderGoals(){
  const d=data();
@@ -281,6 +313,7 @@ function renderNotifications(){
 
 ext.renderers={
  inicio:renderDashboardEnhanced,
+ more:renderMore,
  vision:renderVision,
  finances:renderFinance,
  goals:renderGoals,
@@ -325,6 +358,7 @@ function renderWeeklyEnhanced(){
 function handleExtAction(action,target){
  const d=data();
  if(action==="close"){const n=$(".modal-backdrop");if(n)n.remove();}
+ else if(action==="pick-vision-images")$("#board-image-input")?.click();
  else if(action==="new-transaction")openAddTransaction();
  else if(action==="new-budget")openBudget();
  else if(action==="new-debt")openDebt();
@@ -418,15 +452,23 @@ function notifySummary(){
  else toast(message);
 }
 async function addBoardImages(files){
- for(const f of Array.from(files).slice(0,10)){
-  if(!f.type.startsWith("image/"))continue;
+ const selected=Array.from(files||[]).filter(file=>file&&file.type.startsWith("image/")).slice(0,10);
+ if(!selected.length){toast("Selecciona al menos una fotografía.",true);return;}
+ let added=0;
+ for(const file of selected){
   try{
-   const bmp=await createImageBitmap(f),scale=Math.min(1,1100/Math.max(bmp.width,bmp.height)),canvas=document.createElement("canvas");
-   canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
-   state.vision.images.push({id:uid(),name:f.name,data:canvas.toDataURL("image/jpeg",.78),caption:"",category:"Inspiración",size:"medium",order:state.vision.images.length});
-  }catch(e){toast("No se pudo cargar "+f.name,true);}
+   let bmp;
+   if("createImageBitmap" in window)bmp=await createImageBitmap(file);
+   else bmp=await new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("No se pudo leer la imagen."));};img.src=url;});
+   const scale=Math.min(1,1100/Math.max(bmp.width,bmp.height)),canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));
+   canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
+   if(bmp.close)bmp.close();
+   state.vision.images.push({id:uid(),name:file.name,data:canvas.toDataURL("image/jpeg",.78),caption:"",category:"Inspiración",size:"medium",order:state.vision.images.length});
+   added++;
+  }catch(e){toast("No se pudo cargar "+file.name+": "+e.message,true);}
  }
- await api.save();refresh();
+ if(added){await api.save();refresh();toast(added+" "+(added===1?"fotografía añadida":"fotografías añadidas")+" a tu vision board.");}
 }
 function exportVisionBoard(){
  const board=$("#vision-board");if(!board){toast("No hay tablero para exportar.",true);return;}
@@ -488,5 +530,28 @@ document.addEventListener("change",e=>{
 document.addEventListener("change",e=>{
  if(e.target.id==="board-image-input"&&e.target.files.length)addBoardImages(e.target.files);
 });
+
+document.addEventListener("dragover",e=>{
+ const zone=e.target.closest("#vision-photo-dropzone");if(!zone)return;e.preventDefault();zone.classList.add("is-dragging");
+});
+document.addEventListener("dragleave",e=>{
+ const zone=e.target.closest("#vision-photo-dropzone");if(zone&&!zone.contains(e.relatedTarget))zone.classList.remove("is-dragging");
+});
+document.addEventListener("drop",e=>{
+ const zone=e.target.closest("#vision-photo-dropzone");if(!zone)return;
+ e.preventDefault();e.stopPropagation();zone.classList.remove("is-dragging");
+ const files=e.dataTransfer?.files;if(files&&files.length)addBoardImages(files);
+},true);
+document.addEventListener("paste",e=>{
+ if(state.ui.page!=="vision")return;
+ const items=Array.from(e.clipboardData?.items||[]);
+ const files=items.filter(item=>item.type.startsWith("image/")).map(item=>item.getAsFile()).filter(Boolean);
+ if(files.length){e.preventDefault();addBoardImages(files);}
+});
+document.addEventListener("keydown",e=>{
+ const zone=e.target.closest&&e.target.closest("#vision-photo-dropzone");
+ if(zone&&(e.key==="Enter"||e.key===" ")){e.preventDefault();$("#board-image-input")?.click();}
+});
+
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$(".modal-backdrop")?.remove();}});
 })();
