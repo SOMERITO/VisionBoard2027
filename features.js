@@ -213,7 +213,7 @@ function shuffleVisionPhotos(){
 }
 const VISION_GUIDE_STEPS=[{"kicker":"ANTES DE EMPEZAR","title":"Define la vida que quieres construir.","intro":"Tu Vision Board no es solo un conjunto de fotos bonitas. Es una representación visual de la vida que quieres vivir y de la persona en la que quieres convertirte.","body":"<p>Imagina que hoy es <strong>31 de diciembre de 2027</strong>. ¿Qué tendría que haber pasado para sentir que fue un buen año?</p><div class=\"vision-guide-example\"><span class=\"vision-guide-example-label\">EJEMPLO</span><blockquote>“Vivo con más energía y disciplina. Cuido mi salud, entreno con constancia, avanzo profesionalmente, mantengo mis finanzas ordenadas y comparto experiencias importantes con las personas que quiero”.</blockquote></div><ul><li>Escribe en presente, como si ya estuvieras viviendo esa realidad.</li><li>Incluye salud, familia, trabajo, dinero, aprendizaje y experiencias.</li><li>Describe lo que realmente importa para ti.</li></ul>","action":"vision-guide-declaration","label":"Llévame al campo que debo completar"},{"kicker":"PASO 02 · TU NORTE","title":"Elige tus prioridades y estándares.","intro":"Convierte tu visión general en una brújula personal. Estos campos te recuerdan qué quieres priorizar y cómo quieres comportarte.","body":"<div class=\"vision-guide-field\"><strong>Mi palabra para el año</strong><p>Una sola palabra que resuma la actitud que quieres mantener.</p><span>Ejemplos: constancia, equilibrio, valentía, expansión.</span></div><div class=\"vision-guide-field\"><strong>La única cosa que facilita todo lo demás</strong><p>Identifica el cambio que tendría un efecto positivo en varias áreas de tu vida.</p><span>Ejemplo: ordenar mi rutina y proteger tiempo para entrenar, estudiar y descansar.</span></div><div class=\"vision-guide-field\"><strong>Aprendizajes, estándares y no negociables</strong><p>Escribe qué aprendiste, qué comportamientos quieres mantener y qué no estás dispuesto a sacrificar.</p><span>Ejemplo: cumplir mis horarios de descanso y reservar tiempo para mi familia.</span></div>","action":"vision-guide-declaration-all","label":"Guíame por estos campos"},{"kicker":"PASO 03 · METAS CONCRETAS","title":"Convierte la visión en objetivos.","intro":"Una visión inspira, pero una meta concreta te dice qué resultado vas a buscar. Antes de llenar el tablero de imágenes, define qué quieres conseguir.","body":"<p>Abre <strong>Objetivos anuales</strong> y elige unas pocas metas importantes. Como punto de partida, puedes trabajar con <strong>entre 5 y 8 metas principales</strong>; no necesitas cambiar toda tu vida en un solo año.</p><div class=\"vision-guide-category-grid\"><span>♡ Salud y bienestar</span><span>↗ Gimnasio y condición física</span><span>✦ Familia y relaciones</span><span>◈ Finanzas y patrimonio</span><span>⌘ Carrera y proyectos</span><span>◎ Estudios y aprendizaje</span><span>△ Viajes y experiencias</span><span>✧ Hobbies y crecimiento</span></div><div class=\"vision-guide-example\"><span class=\"vision-guide-example-label\">DESEO → META</span><p><strong>Deseo:</strong> estar en mejor condición física.</p><p><strong>Meta:</strong> entrenar con constancia y completar una carrera de 5 km antes de una fecha definida.</p></div><ul><li>Define un resultado reconocible.</li><li>Decide cómo medirás el avance.</li><li>Coloca una fecha realista.</li><li>Ten claro por qué importa.</li></ul>","action":"vision-guide-goals","label":"Guíame para crear un objetivo"},{"kicker":"PASO 04 · FOTOGRAFÍAS","title":"Elige imágenes que representen cada meta.","intro":"Las fotografías son el corazón visual del tablero. Cada una debe recordarte un resultado, una experiencia, una sensación o una acción que quieres hacer realidad.","body":"<p>Elige imágenes con significado. Es mejor tener fotografías intencionales que llenar el tablero por llenar.</p><div class=\"vision-guide-example\"><span class=\"vision-guide-example-label\">IDEAS PARA ELEGIR FOTOS</span><ul><li><strong>Salud:</strong> una persona activa o una rutina saludable.</li><li><strong>Viajes:</strong> el destino o experiencia que quieres vivir.</li><li><strong>Finanzas:</strong> una imagen que represente tranquilidad o independencia.</li><li><strong>Aprendizaje:</strong> libros, cursos o tu espacio de estudio ideal.</li></ul></div><p>Usa <strong>Adjuntar fotos</strong>, arrastra imágenes directamente al tablero o pégalas desde el portapapeles. Si una página bloquea la importación, descarga primero la imagen a tu dispositivo.</p><p>La composición adapta automáticamente las fotografías verticales, cuadradas y horizontales.</p>","action":"vision-guide-upload","label":"Muéstrame dónde adjuntar fotos"},{"kicker":"PASO 05 · TUS RECORDATORIOS","title":"Añade frases que te conecten con tus metas.","intro":"Las frases expresan con palabras lo que una imagen no siempre puede transmitir. Úsalas como recordatorios breves y personales.","body":"<p>Pulsa <strong>«Añadir frase»</strong> y escribe una idea que quieras tener presente.</p><div class=\"vision-guide-example\"><span class=\"vision-guide-example-label\">EJEMPLOS</span><ul><li>“La constancia vale más que la motivación de un día”.</li><li>“Mi salud también es una prioridad”.</li><li>“Cada semana doy un paso hacia mi independencia financiera”.</li><li>“Quiero estar presente para las personas que amo”.</li></ul></div><p>Procura que sean cortas, fáciles de recordar y que tengan sentido para ti. Puedes asignarles una categoría.</p>","action":"vision-guide-quote","label":"Guíame para añadir una frase"},{"kicker":"PASO 06 · COMPOSICIÓN","title":"Dale forma a tu collage.","intro":"Organiza tus fotografías y frases para que el tablero se sienta como un verdadero Vision Board, no como una lista de archivos.","body":"<ul><li>Arrastra las tarjetas para cambiar su posición cuando uses una computadora.</li><li>Usa el botón minimalista de <strong>mezclar</strong> para probar otra distribución de fotografías. Las frases conservan sus espacios.</li><li>Combina imágenes de distintas áreas para no concentrar una misma meta en un solo lugar.</li><li>Pasa el puntero sobre una foto o tócala para verla completa.</li></ul><div class=\"vision-guide-tip\"><strong>Consejo:</strong> no busques que el tablero quede perfecto a la primera. Prueba varias composiciones hasta identificar tus prioridades de un vistazo.</div>","action":"vision-guide-board","label":"Muéstrame los controles del tablero"},{"kicker":"PASO 07 · DE LA IMAGEN A LA ACCIÓN","title":"Haz que tus metas entren en tu semana.","intro":"El tablero te recuerda hacia dónde vas. La planificación y el seguimiento de hábitos te ayudan a avanzar.","body":"<div class=\"vision-guide-field\"><strong>1. Divide cada meta en hitos.</strong><p>Añade pasos intermedios con fechas para saber qué debe ocurrir antes del resultado final.</p></div><div class=\"vision-guide-field\"><strong>2. Programa una acción semanal.</strong><p>Convierte cada hito en algo que puedas hacer esta semana: investigar, llamar, practicar, entrenar, ahorrar o estudiar.</p></div><div class=\"vision-guide-field\"><strong>3. Registra los hábitos.</strong><p>Si una meta depende de repetir una conducta, incorpórala al seguimiento de hábitos.</p></div><div class=\"vision-guide-field\"><strong>4. Revisa tu progreso.</strong><p>Al final de cada mes, identifica qué funcionó y qué necesitas ajustar.</p></div>","action":"vision-guide-weekly","label":"Guíame para planificar una acción"},{"kicker":"PASO 08 · REVISA Y CONSERVA","title":"Haz que tu tablero siga vivo.","intro":"Tu Vision Board no tiene que quedar congelado. Revísalo y ajústalo a medida que avances o cambien tus prioridades.","body":"<ul><li>Abre <strong>«Ver vision board completo»</strong> para contemplar todas tus imágenes y frases.</li><li>Toca una fotografía para verla a pantalla completa; cierra desde los costados, con la X o con Escape.</li><li>Usa <strong>«Exportar tablero PNG»</strong> para guardar una imagen del collage.</li><li>Descarga periódicamente un respaldo desde el botón de exportación de la barra superior.</li></ul><div class=\"vision-guide-warning\"><strong>Importante:</strong> tus fotografías se guardan en este dispositivo y navegador. Conserva un respaldo para evitar perder tu trabajo si cambias de equipo o borras los datos del navegador.</div><p class=\"vision-guide-finish\">No necesitas completar todo hoy. Una visión clara, unas pocas metas importantes y acciones constantes son suficientes para empezar.</p>","action":"vision-guide-review","label":"Muéstrame cómo revisar y exportar"}];
 
-let visionGuideStep=0,visionGuideReturnFocus=null;
+let visionGuideStep=0,visionGuideReturnFocus=null,visionGuideResumeStep=null;
 function closeVisionGuide(){
  const overlay=$(".vision-guide-overlay");if(!overlay)return;
  overlay.remove();
@@ -228,13 +228,12 @@ function renderVisionGuide(){
   '<div class="vision-guide-progress-wrap"><div class="vision-guide-progress-meta"><span>PASO '+String(visionGuideStep+1).padStart(2,"0")+' DE '+String(total).padStart(2,"0")+'</span><strong>'+progress+'%</strong></div><div class="vision-guide-progress"><span style="width:'+progress+'%"></span></div></div>'+
   '<main class="vision-guide-content"><div class="vision-guide-kicker">'+step.kicker+'</div><h2 id="vision-guide-title">'+step.title+'</h2><p class="vision-guide-intro">'+step.intro+'</p><div class="vision-guide-body">'+step.body+'</div></main>'+
   '<footer class="vision-guide-footer"><button type="button" class="btn btn-secondary vision-guide-prev" data-ext-action="vision-guide-prev" '+(visionGuideStep===0?"disabled":"")+'>'+icon("chevronLeft")+' Anterior</button>'+
-  '<div class="vision-guide-footer-actions">'+(step.action?'<button type="button" class="btn vision-guide-shortcut" data-ext-action="'+step.action+'">'+step.label+'</button>':"")+
-  '<button type="button" class="btn btn-secondary vision-guide-next" data-ext-action="'+(visionGuideStep===total-1?"close-vision-guide":"vision-guide-next")+'">'+(visionGuideStep===total-1?"Terminar":'Seguir leyendo '+icon("arrow"))+'</button></div></footer></section>';
+  '<div class="vision-guide-footer-actions">'+(step.action?'<button type="button" class="btn vision-guide-shortcut" data-ext-action="'+step.action+'">'+step.label+' '+icon("arrow")+'</button>':'<button type="button" class="btn vision-guide-shortcut" data-ext-action="close-vision-guide">Terminar</button>')+'</div></footer></section>';
  overlay.querySelector(".vision-guide-content")?.scrollTo(0,0);
  overlay.querySelector(".vision-guide-close")?.focus();
 }
-function openVisionGuide(){
- visionGuideStep=0;visionGuideReturnFocus=document.activeElement;
+function openVisionGuide(stepIndex=0){
+ visionGuideStep=Math.max(0,Math.min(VISION_GUIDE_STEPS.length-1,Number(stepIndex)||0));visionGuideReturnFocus=document.activeElement;
  let overlay=$(".vision-guide-overlay");
  if(!overlay){overlay=document.createElement("div");overlay.className="vision-guide-overlay";overlay.addEventListener("click",event=>{if(event.target===overlay)closeVisionGuide();});document.body.appendChild(overlay);}
  renderVisionGuide();
@@ -251,8 +250,20 @@ function clearVisionCoachTarget(){
 }
 function closeVisionCoach(showMessage=false){
  if(visionCoachTimer){clearTimeout(visionCoachTimer);visionCoachTimer=null;}
+ clearVisionCoachTarget();visionCoachFlow=[];visionCoachIndex=0;visionGuideResumeStep=null;
+ if(showMessage)toast("Acompañamiento finalizado.");
+}
+function completeVisionCoachFlow(){
+ if(visionCoachTimer){clearTimeout(visionCoachTimer);visionCoachTimer=null;}
  clearVisionCoachTarget();visionCoachFlow=[];visionCoachIndex=0;
- if(showMessage)toast("Acompañamiento finalizado. Puedes continuar completando el formulario.");
+ const next=visionGuideResumeStep;visionGuideResumeStep=null;
+ if(next!==null&&next<VISION_GUIDE_STEPS.length){
+  visionGuideStep=next;
+  setTimeout(()=>openVisionGuide(next),260);
+ }else{
+  closeVisionGuide();
+  toast("¡Recorrido completado! Ya puedes seguir construyendo tu Vision Board.");
+ }
 }
 function positionVisionCoach(){
  if(!visionCoachTarget||!visionCoachTarget.isConnected)return;
@@ -273,13 +284,16 @@ function positionVisionCoach(){
 }
 function renderVisionCoachPopover(step,index,missing=false){
  const pop=document.createElement("aside");pop.className="vision-coach-popover";pop.setAttribute("role","status");
- const action=missing?"vision-coach-retry":step.activate?"vision-coach-activate":step.last?"vision-coach-exit":"vision-coach-next";
- const label=missing?"Volver a buscar":step.activate?(step.buttonLabel||"Abrir este formulario"):step.last?"Terminar":"Siguiente";
+ const action=missing?"vision-coach-retry":step.activate?"vision-coach-activate":"vision-coach-next";
+ const label=missing?"Volver a buscar":step.activate?(step.buttonLabel||"Abrir este formulario"):step.isField?"Ya lo completé":"Continuar";
  const message=missing?"No encontré ese control todavía. Comprueba que estás en la sección correcta y vuelve a intentarlo.":step.text;
- pop.innerHTML='<div class="vision-coach-topline"><span>ACOMPAÑAMIENTO · '+String(index+1).padStart(2,"0")+' / '+String(visionCoachFlow.length).padStart(2,"0")+'</span><button type="button" class="vision-coach-dismiss" data-ext-action="vision-coach-exit" aria-label="Cerrar indicación">×</button></div>'+
+ pop.innerHTML='<div class="vision-coach-topline"><span>PASO '+String(index+1).padStart(2,"0")+' DE '+String(visionCoachFlow.length).padStart(2,"0")+'</span><button type="button" class="vision-coach-dismiss" data-ext-action="vision-coach-exit" aria-label="Cerrar indicación">×</button></div>'+
   '<strong class="vision-coach-title">'+(missing?"No pude ubicar este elemento":step.title)+'</strong><p>'+message+'</p>'+
   '<div class="vision-coach-actions"><button type="button" class="vision-coach-exit-link" data-ext-action="vision-coach-exit">Salir</button>'+
-  '<button type="button" class="btn vision-coach-next" data-ext-action="'+action+'">'+label+'</button></div>';
+  '<div class="vision-coach-actions-right">'+
+  '<button type="button" class="vision-coach-skip" data-ext-action="vision-coach-skip">Saltar '+(step.isField?"este campo":"este paso")+'</button>'+
+  '<button type="button" class="btn vision-coach-next" data-ext-action="'+action+'">'+label+'</button>'+
+  '</div></div>';
  document.body.appendChild(pop);
  positionVisionCoach();
 }
@@ -287,7 +301,7 @@ function showVisionCoachStep(index,retry=0){
  if(visionCoachTimer){clearTimeout(visionCoachTimer);visionCoachTimer=null;}
  clearVisionCoachTarget();visionCoachIndex=index;
  const step=visionCoachFlow[index];
- if(!step){closeVisionCoach(true);return;}
+ if(!step){completeVisionCoachFlow();return;}
  const target=document.querySelector(step.selector);
  const visible=target&&target.getClientRects().length>0;
  if(!visible){
@@ -318,13 +332,18 @@ function advanceVisionCoach(activate=false){
   const target=document.querySelector(step.selector);
   if(!target){showVisionCoachStep(visionCoachIndex);return;}
   target.click();
-  visionCoachTimer=setTimeout(()=>showVisionCoachStep(visionCoachIndex+1),180);
+  visionCoachTimer=setTimeout(()=>showVisionCoachStep(visionCoachIndex+1),520);
  }else showVisionCoachStep(visionCoachIndex+1);
 }
-function guideField(selector,title,text){return {selector,title,text};}
+function skipVisionCoachStep(){
+ const step=visionCoachFlow[visionCoachIndex];if(!step)return;
+ if(step.skipFlow){completeVisionCoachFlow();return;}
+ showVisionCoachStep(visionCoachIndex+1);
+}
+function guideField(selector,title,text){return {selector,title,text,isField:true};}
 function visionGuideDeclarationFlow(firstOnly=false){
  const flow=firstOnly?[
-  {selector:"#description",title:"Describe tu visión",text:"Escribe cómo quieres que sea tu vida al terminar 2027. Hazlo en presente y reúne aquí tus prioridades personales.",last:true}
+  {selector:"#description",title:"Describe tu visión",text:"Escribe cómo quieres que sea tu vida al terminar 2027. Hazlo en presente y reúne aquí tus prioridades personales.",isField:true,last:true}
  ]:[];
  if(!firstOnly)flow.push(
   guideField("#word","Elige tu palabra del año","Escribe una palabra que resuma la actitud con la que quieres vivir este año. Por ejemplo: constancia."),
@@ -338,7 +357,7 @@ function visionGuideDeclarationFlow(firstOnly=false){
 }
 function visionGuideGoalFlow(){
  return [
-  {selector:'button[data-action="new-goal"]',title:"Abre el formulario de objetivos",text:"Este botón te permite crear una meta. Vamos a abrirlo y luego te indicaré qué colocar en cada campo.",activate:true,buttonLabel:"Abrir formulario"},
+  {selector:'button[data-action="new-goal"]',title:"Abre el formulario de objetivos",text:"Este botón te permite crear una meta. Vamos a abrirlo y luego te indicaré qué colocar en cada campo.",activate:true,skipFlow:true,buttonLabel:"Abrir formulario"},
   guideField("#title","Escribe el resultado que quieres conseguir","Redacta una meta concreta. Ejemplo: completar una carrera de 5 km, ahorrar S/ 5,000 o terminar una certificación."),
   guideField("#area","Selecciona el área","Elige el ámbito al que pertenece: bienestar, finanzas, formación, familia, trabajo, Bomberos o proyecto."),
   guideField("#quarter","Elige el trimestre","Selecciona en qué parte del año quieres trabajar esta meta."),
@@ -362,7 +381,10 @@ function visionGuideQuoteFlow(){
 function visionGuideCompositionFlow(){
  const flow=[];
  if(document.querySelector(".vision-mix-button"))flow.push({selector:".vision-mix-button",title:"Mezcla tus fotografías",text:"Este botón cambia la distribución de las fotos. Úsalo para separar imágenes de una misma meta y probar otra composición.",activate:true,buttonLabel:"Probar mezcla"});
- if(document.querySelector(".vision-fullscreen-trigger"))flow.push({selector:".vision-fullscreen-trigger",title:"Contempla el tablero completo",text:"Pulsa aquí para ver todas tus fotografías y frases a pantalla completa.",last:true,dismissOnTargetClick:true});
+ if(document.querySelector(".vision-fullscreen-trigger")){
+  flow.push({selector:".vision-fullscreen-trigger",title:"Contempla el tablero completo",text:"Pulsa aquí para ver todas tus fotografías y frases a pantalla completa.",dismissOnTargetClick:true});
+  flow.push({selector:".vision-board-fullscreen .vision-board-close",title:"Cierra la vista completa",text:"Cuando termines de revisar tu collage, cierra esta vista para continuar con el siguiente paso.",isField:false,last:true,dismissOnTargetClick:true});
+ }
  if(!flow.length)flow.push({selector:".vision-collection-card",title:"Tu tablero visual",text:"Aquí aparecerán las fotografías y frases. Añade algunas imágenes para probar la composición.",last:true});
  if(flow.length>1)flow[flow.length-1].last=true;
  else if(flow.length===1)flow[0].last=true;
@@ -370,7 +392,7 @@ function visionGuideCompositionFlow(){
 }
 function visionGuideWeeklyFlow(){
  return [
-  {selector:'.ext-toolbar button[data-action="new-task"]',title:"Añade una acción para esta semana",text:"Una meta necesita pasos concretos. Pulsa «Tarea» y vamos a registrar una acción pequeña que puedas completar esta semana.",activate:true,buttonLabel:"Crear tarea"},
+  {selector:'.ext-toolbar button[data-action="new-task"]',title:"Añade una acción para esta semana",text:"Una meta necesita pasos concretos. Pulsa «Tarea» y vamos a registrar una acción pequeña que puedas completar esta semana.",activate:true,skipFlow:true,buttonLabel:"Crear tarea"},
   guideField("#title","Escribe la acción","Usa un verbo concreto: entrenar, estudiar, llamar, investigar, ahorrar o practicar."),
   guideField("#date","Elige el día","Selecciona cuándo harás esta acción."),
   guideField("#time","Reserva una hora","Es opcional, pero ayuda a proteger un espacio en tu agenda."),
@@ -382,13 +404,17 @@ function visionGuideWeeklyFlow(){
 function visionGuideReviewFlow(){
  const flow=[];
  if(document.querySelector('button[data-ext-action="export-board"]'))flow.push({selector:'button[data-ext-action="export-board"]',title:"Exporta tu Vision Board",text:"Este botón descarga una imagen PNG de tu collage para que puedas conservarla o usarla como fondo.",activate:true,buttonLabel:"Exportar PNG"});
- if(document.querySelector(".vision-fullscreen-trigger"))flow.push({selector:".vision-fullscreen-trigger",title:"Revisa el tablero completo",text:"Cuando termines, abre el tablero a pantalla completa para contemplar todas tus imágenes y frases.",last:true,dismissOnTargetClick:true});
+ if(document.querySelector(".vision-fullscreen-trigger")){
+  flow.push({selector:".vision-fullscreen-trigger",title:"Revisa el tablero completo",text:"Abre el tablero a pantalla completa para contemplar todas tus imágenes y frases.",dismissOnTargetClick:true});
+  flow.push({selector:".vision-board-fullscreen .vision-board-close",title:"Regresa al tutorial",text:"Cierra la vista completa para terminar el recorrido y continuar con la pantalla principal.",last:true,dismissOnTargetClick:true});
+ }
  if(!flow.length)flow.push({selector:".vision-collection-card",title:"Tu tablero visual",text:"Aquí puedes revisar las imágenes y frases que hayas incorporado.",last:true});
  if(flow.length>1)flow[flow.length-1].last=true;
  return flow;
 }
 function runVisionGuideShortcut(action,target){
- closeVisionGuide();
+ const resumeAt=visionGuideStep+1;
+ closeVisionGuide();visionGuideResumeStep=resumeAt;
  if(action==="vision-guide-declaration")startVisionCoach(visionGuideDeclarationFlow(true),"vision");
  else if(action==="vision-guide-declaration-all")startVisionCoach(visionGuideDeclarationFlow(false),"vision");
  else if(action==="vision-guide-goals")startVisionCoach(visionGuideGoalFlow(),"goals");
@@ -619,6 +645,7 @@ function handleExtAction(action,target){
  else if(action==="vision-guide-prev")advanceVisionGuide(-1);
  else if(action==="vision-coach-next")advanceVisionCoach(false);
  else if(action==="vision-coach-activate")advanceVisionCoach(true);
+ else if(action==="vision-coach-skip")skipVisionCoachStep();
  else if(action==="vision-coach-retry")showVisionCoachStep(visionCoachIndex,0);
  else if(action==="vision-coach-exit")closeVisionCoach();
  else if(action.startsWith("vision-guide-"))runVisionGuideShortcut(action,target);
@@ -825,10 +852,9 @@ document.addEventListener("drop",e=>{
 document.addEventListener("click",e=>{
  if(visionCoachFlow.length){
   const step=visionCoachFlow[visionCoachIndex];
-  if(step?.dismissOnTargetClick&&e.target.closest(step.selector))closeVisionCoach();
-  else if(step?.activate&&e.isTrusted&&e.target.closest(step.selector)){
+  if(e.isTrusted&&step&&(step.dismissOnTargetClick||step.activate)&&e.target.closest(step.selector)){
    const current=visionCoachIndex;
-   visionCoachTimer=setTimeout(()=>showVisionCoachStep(current+1),180);
+   visionCoachTimer=setTimeout(()=>showVisionCoachStep(current+1),step.dismissOnTargetClick?620:220);
   }
  }
  const b=e.target.closest("[data-ext-action]");if(b){handleExtAction(b.dataset.extAction,b);return;}
