@@ -41,6 +41,7 @@ let db = null;
 let persistenceMode = "local";
 let saveTimer = null;
 let saving = false;
+let lastRenderedPage = null;
 
 const NAV = [
   {group:"TU DIRECCIÓN",items:[
@@ -186,6 +187,8 @@ function queueSave(){
 function pageTitle(id){const info=PAGE_INFO[id]||(window.VisionBoardExtensions&&window.VisionBoardExtensions.pageInfo&&window.VisionBoardExtensions.pageInfo[id])||PAGE_INFO.inicio;return '<div class="page-head"><div><div class="eyebrow">'+info[0]+'</div><h1 class="page-title">'+info[1]+'</h1><p class="page-description">'+info[2]+'</p></div><div class="date-label">'+new Intl.DateTimeFormat("es-PE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())+'</div></div>';}
 function navButton(item,active){return '<button class="nav-item '+(active?"active":"")+'" data-page="'+item.id+'" title="'+escapeHTML(item.label)+'" aria-label="'+escapeHTML(item.label)+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}
 function renderShell(){
+  const pageChanged=lastRenderedPage!==state.ui.page;
+  lastRenderedPage=state.ui.page;
   const savedSidebarScroll=$(".sidebar")?$(".sidebar").scrollTop:0;
   const extensionNav=window.VisionBoardExtensions&&window.VisionBoardExtensions.navItems?window.VisionBoardExtensions.navItems:[];
   const side= NAV.map(group=>'<div class="nav-label">'+group.group+'</div><div class="nav-list">'+group.items.map(item=>navButton(item,state.ui.page===item.id)).join("")+'</div>').join("")+
@@ -208,7 +211,7 @@ function renderShell(){
       '<button class="icon-btn" data-action="profile" title="Personalizar perfil">'+icon("settings")+'</button>'+
       '<button class="icon-btn" data-action="export" title="Exportar respaldo">'+icon("download")+'</button>'+'<button class="icon-btn" data-action="import" title="Importar respaldo">'+icon("upload")+'</button>'+
       '<button class="icon-btn" data-action="print" title="Imprimir">'+icon("printer")+'</button></div></header>'+
-      '<section class="content">'+renderPage()+'</section>'+
+      '<section class="content'+(pageChanged?" page-enter":"")+'">'+renderPage()+'</section>'+
     '</main>'+
     '<nav class="mobile-bottom">'+
       ["inicio","vision","goals","weekly","more"].map(id=>{const item=mobileItems.find(x=>x.id===id)||{id,label:"Más",icon:"grid"};return '<button data-page="'+item.id+'" class="'+(state.ui.page===item.id?"active":"")+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}).join("")+

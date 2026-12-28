@@ -197,6 +197,18 @@ function shuffleVisionPhotos(){
  items.forEach((item,index)=>{item.order=index;});
  save();
  refresh();
+ requestAnimationFrame(()=>{
+  document.querySelectorAll(".vision-board-grid:not(.vision-board-grid-full) .collage-item").forEach((card,index)=>{
+   card.classList.remove("board-shuffle-motion");
+   card.style.animationDelay=(Math.min(index,14)*32)+"ms";
+   void card.offsetWidth;
+   card.classList.add("board-shuffle-motion");
+   card.addEventListener("animationend",()=>{
+    card.classList.remove("board-shuffle-motion");
+    card.style.removeProperty("animation-delay");
+   },{once:true});
+  });
+ });
  toast("Fotografías mezcladas. Tus frases mantienen su posición.");
 }
 function renderVision(){
