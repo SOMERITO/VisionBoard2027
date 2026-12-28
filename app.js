@@ -198,7 +198,7 @@ function renderShell(){
       '<header class="topbar"><div class="mobile-brand"><b>V</b> Vision Board 2027</div><div class="crumb">MI ESPACIO <span class="muted">/</span> <strong>'+active.label.toUpperCase()+'</strong></div>'+
       '<div class="top-actions"><div class="save-state"><i class="save-dot"></i><span>Guardado en este dispositivo</span></div>'+
       '<button class="icon-btn" data-action="profile" title="Personalizar perfil">'+icon("settings")+'</button>'+
-      '<button class="icon-btn" data-action="export" title="Exportar respaldo">'+icon("download")+'</button>'+
+      '<button class="icon-btn" data-action="export" title="Exportar respaldo">'+icon("download")+'</button>'+'<button class="icon-btn" data-action="import" title="Importar respaldo">'+icon("upload")+'</button>'+
       '<button class="icon-btn" data-action="print" title="Imprimir">'+icon("printer")+'</button></div></header>'+
       '<section class="content">'+renderPage()+'</section>'+
     '</main>'+
@@ -568,12 +568,6 @@ function setupEvents(){
 function injectUtilityInput(){
   const input=document.createElement("input");input.type="file";input.accept="application/json,.json";input.id="backup-input";input.hidden=true;
   document.body.appendChild(input);
-  const actions=$(".top-actions");
-  if(actions){
-    const importButton=document.createElement("button");
-    importButton.className="icon-btn";importButton.title="Importar respaldo";importButton.innerHTML=icon("upload");
-    importButton.addEventListener("click",()=>input.click());actions.insertBefore(importButton,actions.lastElementChild);
-  }
 }
 async function boot(){
   setupEvents();
