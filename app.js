@@ -497,7 +497,7 @@ function importBackup(file){
       const data=parsed.data||parsed;
       if(!data||typeof data!=="object"||(!data.profile&&!data.vision&&!data.goals))throw new Error("El archivo no parece ser un respaldo de Vision Board.");
       if(!confirm("La importación reemplazará los datos actuales de este navegador. ¿Deseas continuar?"))return;
-      state=normalize(data);await LocalFirstStore.save(state);renderShell();toast("Respaldo importado correctamente.");
+      const restored=normalize(data);Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,restored);await LocalFirstStore.save(state);renderShell();toast("Respaldo importado correctamente.");
     }catch(error){toast(error.message||"No se pudo importar el archivo.",true);}
   };
   reader.readAsText(file);
@@ -587,7 +587,9 @@ function injectUtilityInput(){
 async function boot(){
   setupEvents();
   await LocalFirstStore.init();
-  state=await LocalFirstStore.load();
+  const loaded=await LocalFirstStore.load();
+  Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,loaded);
+  state.version=APP_VERSION;
   if(!state.ui.page)state.ui.page="inicio";
   renderShell();
   injectUtilityInput();

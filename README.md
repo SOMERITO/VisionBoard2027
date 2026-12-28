@@ -1,43 +1,69 @@
 # Vision Board 2027
 
-Aplicación web personal de planificación anual, en español y con estética editorial.
+Aplicación personal de planificación, objetivos y evolución. Diseño editorial en español, adaptable a PC y celular.
 
 ## Módulos
 
-1. Mi visión
-2. Mi día ideal
-3. Carrera y proyectos
-4. Finanzas
-5. Objetivos anuales y trimestrales
-6. Planificador semanal
-7. Seguimiento de hábitos
-8. Revisión mensual
-9. Mi compromiso
+- Resumen / Dashboard 2.0.
+- Mi visión y tablero visual (fotos, frases, categorías, orden por arrastre y exportación PNG).
+- Mi día ideal.
+- Carrera y proyectos.
+- Finanzas 2.0: ingresos, gastos, ahorros, categorías, presupuestos mensuales, deudas y suscripciones.
+- Objetivos anuales: avance, hitos, subtareas y enlaces de evidencia.
+- Planificador semanal y calendario mensual, semanal y diario.
+- Hábitos: calendario de cumplimiento, estadísticas, rachas, metas semanales, recompensas y notas de obstáculos.
+- Revisión mensual.
+- Mi compromiso.
+- Learning Center: cursos, progreso y sesiones de estudio.
+- Bienestar: actividad y descanso (registro personal, no diagnóstico).
+- Diario personal.
+- Viajes y experiencias.
+- Hitos y logros.
+- My Evolution: balance de objetivos, hábitos, ahorro, formación y experiencias.
+- Recordatorios: tareas vencidas, eventos y pagos pendientes.
+- Cuenta y sincronización opcional con Supabase.
 
 ## Ejecutar localmente
 
-No requiere instalación de dependencias ni proceso de compilación. Abre el archivo index.html en un navegador o sirve la carpeta con un servidor estático.
+No hay dependencias de compilación. Sirve la carpeta con un servidor local:
 
-Comando: python -m http.server 8000
+```bash
+python -m http.server 8000
+```
 
-Luego visita http://localhost:8000.
+Abre http://localhost:8000. Para instalar la PWA y usar el service worker necesitas HTTPS o localhost.
 
-## Publicar con GitHub Pages
+## Almacenamiento y respaldos
 
-En GitHub, abre Settings > Pages, selecciona Deploy from a branch, elige main y la carpeta raíz. Guarda los cambios. Cuando Pages termine el despliegue, la web estará disponible en la URL que GitHub asigne al repositorio.
+La aplicación guarda el estado en IndexedDB y usa localStorage como respaldo secundario cuando el tamaño lo permite. Desde la barra superior puedes exportar e importar una copia JSON. Las imágenes del vision board se comprimen en el navegador antes de guardarse.
 
-## Datos y privacidad
+**Importante:** el almacenamiento local pertenece al perfil del navegador y dispositivo. Borrar los datos del navegador o cambiar de dispositivo puede hacer que no estén disponibles; conserva respaldos JSON.
 
-- La aplicación guarda los datos primero en IndexedDB (almacenamiento local del navegador).
-- Mantiene una copia local de respaldo en localStorage cuando el tamaño lo permite.
-- Incluye exportación e importación de respaldos JSON.
-- Las fotografías se procesan en el navegador antes de guardarse.
-- No hay inicio de sesión ni envío de datos a un servidor en esta versión.
+## Activar GitHub Pages
 
-## Arquitectura preparada para sincronización
+En Settings → Pages, selecciona Deploy from a branch, rama `main`, carpeta `/(root)` y guarda. GitHub Pages publicará la web al finalizar el despliegue.
 
-La capa LocalFirstStore concentra las operaciones de lectura y escritura. Puede sustituirse o ampliarse con un adaptador de sincronización remota (por ejemplo, Supabase) sin cambiar los módulos de interfaz. La sincronización en la nube no está activada todavía y requiere configurar un servicio y sus credenciales.
+## Activar la sincronización con Supabase (opcional)
 
-## Aplicación instalable
+La integración está preparada, pero no está conectada hasta que configures tu proyecto y credenciales:
 
-Incluye manifest.json y un service worker para conservar el shell de la aplicación y permitir el uso sin conexión tras la primera carga. El service worker requiere HTTPS o localhost.
+1. Crea un proyecto en Supabase.
+2. Abre SQL Editor y ejecuta el archivo `SUPABASE_SETUP.sql`.
+3. En Project Settings → API copia Project URL y la clave pública `anon` (no uses service_role).
+4. En Vision Board abre Cuenta y sincronización y pega URL y anon key.
+5. Crea una cuenta o inicia sesión.
+6. Para subir el estado actual selecciona “Subir datos locales”. En otro dispositivo, inicia sesión y usa “Descargar datos de nube”.
+
+La tabla usa Row Level Security y cada usuario solo puede leer o escribir su propia fila. La descarga de la nube reemplaza el estado local; exporta un respaldo antes de hacerlo. No hay sincronización automática en segundo plano ni resolución automática de conflictos.
+
+## Notificaciones
+
+El centro de recordatorios identifica pendientes al abrir la aplicación. Puedes habilitar notificaciones del navegador para mostrar un resumen manual. Las notificaciones push con la aplicación cerrada requieren un servicio push y backend que no forman parte de esta versión.
+
+## Informes
+
+Desde My Evolution usa Imprimir / Guardar como PDF y elige “Guardar como PDF” en el diálogo del navegador. El respaldo JSON conserva la información estructurada.
+
+## Privacidad
+
+La aplicación no envía datos a un servidor mientras no configures Supabase y ejecutes manualmente la sincronización. Diario, finanzas y bienestar son datos personales: protege el dispositivo y conserva copias de seguridad.
