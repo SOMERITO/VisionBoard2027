@@ -150,18 +150,18 @@ function renderFinance(){
 function visionBoardMarkup(editable=true){
  const images=(state.vision.images||[]).slice(),quotes=(data().visionBoard.quotes||[]).slice();
  const items=images.concat(quotes).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
- const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
+ const rotations=[-1.2,1.1,-.7,1.4,-1,.8],layoutSizes=["medium","small","large","small","medium","small","medium","large"];
  return items.map((item,index)=>{
-  const rotation=rotations[index%rotations.length],order=editable?(Number(item.order)||0):index;
+  const rotation=rotations[index%rotations.length],order=editable?(Number(item.order)||0):index,size=layoutSizes[index%layoutSizes.length];
   if(Object.prototype.hasOwnProperty.call(item,"data")){
-   const size=["small","medium","large"].includes(item.size)?item.size:"medium",label=item.caption||item.category||"Mi visión";
+   const label=item.caption||item.category||"Mi visión";
    return '<article class="vision-tile collage-'+size+'" '+(editable?'draggable="true" data-board-item="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg">'+
     '<button type="button" class="vision-image-open" data-ext-action="preview-vision-image" data-id="'+esc(item.id)+'" aria-label="Ver fotografía completa"><img src="'+item.data+'" alt="'+esc(item.caption||item.category||"Fotografía de mi visión")+'"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
     '<div class="vision-tile-caption">'+esc(label)+'</div>'+
-    (editable?'<button class="size-toggle" data-ext-action="cycle-image-size" data-id="'+esc(item.id)+'">Tamaño</button><button class="size-toggle vision-category-toggle" data-ext-action="categorize-image" data-id="'+esc(item.id)+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+esc(item.id)+'" aria-label="Eliminar fotografía">×</button>':"")+
+    (editable?'<button class="size-toggle vision-category-toggle" data-ext-action="categorize-image" data-id="'+esc(item.id)+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+esc(item.id)+'" aria-label="Eliminar fotografía">×</button>':"")+
    '</article>';
   }
-  return '<article class="vision-quote collage-medium" '+(editable?'draggable="true" data-board-quote="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg"><div class="vision-quote-cat">'+esc(item.category||"Mi visión")+'</div><p>'+esc(item.text)+'</p>'+(editable?'<button class="delete-btn" data-ext-delete-quote="'+esc(item.id)+'">Eliminar</button>':"")+'</article>';
+  return '<article class="vision-quote collage-'+size+'" '+(editable?'draggable="true" data-board-quote="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg"><div class="vision-quote-cat">'+esc(item.category||"Mi visión")+'</div><p>'+esc(item.text)+'</p>'+(editable?'<button class="delete-btn" data-ext-delete-quote="'+esc(item.id)+'">Eliminar</button>':"")+'</article>';
  }).join("");
 }
 function openVisionBoard(){
@@ -410,7 +410,7 @@ function handleExtAction(action,target){
  else if(action==="add-milestone"){const goal=state.goals.find(g=>g.id===target.dataset.id);extModal("Añadir hito a "+esc(goal?.title||"objetivo"),"goal-milestone",extForm("goal-milestone",field("Hito","title","",{full:true,required:true})+formDate("dueDate",today())+'<input type="hidden" name="goalId" value="'+target.dataset.id+'">'));}
  else if(action==="add-subtask"){extModal("Añadir acción relacionada","goal-subtask",extForm("goal-subtask",field("Acción","title","",{full:true,required:true})+'<input type="hidden" name="goalId" value="'+target.dataset.id+'">'));}
  else if(action==="add-evidence"){extModal("Añadir evidencia o recurso","goal-evidence",extForm("goal-evidence",field("Título","title","",{full:true})+field("Enlace (URL)","url","",{type:"url",full:true,required:true,placeholder:"https://..."})+'<input type="hidden" name="goalId" value="'+target.dataset.id+'">'));}
- else if(action==="cycle-image-size"){const item=state.vision.images.find(x=>x.id===target.dataset.id);if(item){item.size=({small:"medium",medium:"large",large:"small"}[item.size||"medium"]);save();refresh();}}
+
  else if(action==="categorize-image"){const item=state.vision.images.find(x=>x.id===target.dataset.id);if(item){const value=prompt("Categoría de esta imagen:",item.category||"Inspiración");if(value!==null){item.category=value.trim()||"Inspiración";save();refresh();}}}
  else if(action==="open-day"){state.ui.calendarDay=target.dataset.date;state.ui.calendarView="day";save();refresh();}
  else if(action==="new-review")openJournal();
@@ -499,7 +499,7 @@ async function addBoardImages(files){
    canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));
    canvas.getContext("2d").drawImage(bmp,0,0,canvas.width,canvas.height);
    if(bmp.close)bmp.close();
-   state.vision.images.push({id:uid(),name:file.name,data:canvas.toDataURL("image/jpeg",.78),caption:"",category:"Inspiración",size:"medium",order:state.vision.images.length});
+   state.vision.images.push({id:uid(),name:file.name,data:canvas.toDataURL("image/jpeg",.78),caption:"",category:"Inspiración",order:state.vision.images.length});
    added++;
   }catch(e){toast("No se pudo cargar "+file.name+": "+e.message,true);}
  }

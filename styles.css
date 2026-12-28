@@ -276,8 +276,6 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
 .vision-tile:hover .vision-image-open img,.vision-tile:focus-within .vision-image-open img{object-fit:contain}
 .vision-tile:hover .vision-image-hint,.vision-tile:focus-within .vision-image-hint{opacity:1;transform:translateY(0)}
 .vision-board-grid .vision-tile-caption{z-index:2;pointer-events:none;left:0;right:0;bottom:0;padding:28px 9px 8px;font-size:10px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.45);background:linear-gradient(transparent,rgba(0,0,0,.66))}
-.vision-board-grid .size-toggle{z-index:4;right:38px;top:7px}
-.vision-board-grid .vision-category-toggle{right:94px}
 .vision-board-grid .photo-remove{z-index:5;right:7px;top:7px}
 .vision-board-grid .vision-quote{padding:20px 18px 17px;display:flex;flex-direction:column;justify-content:center;background:#e8e0cf}
 .vision-board-grid .vision-quote p{font:clamp(15px,1.7vw,23px)/1.4 var(--serif);text-align:center;margin:16px 0;color:#32372e;overflow-wrap:anywhere}
