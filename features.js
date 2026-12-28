@@ -283,9 +283,10 @@ function advanceVisionCoach(activate=false){
 }
 function guideField(selector,title,text){return {selector,title,text};}
 function visionGuideDeclarationFlow(firstOnly=false){
- const flow=[
-  guideField("#description","Describe tu visión","Escribe cómo quieres que sea tu vida al terminar 2027. Hazlo en presente y reúne aquí tus prioridades personales.")
- ];
+ const flow=firstOnly?[
+  guideField("#description","Describe tu visión","Escribe cómo quieres que sea tu vida al terminar 2027. Hazlo en presente y reúne aquí tus prioridades personales."),
+  {selector:"#word",title:"Continúa con tus prioridades",text:"Cuando termines de describir tu visión, pasa al siguiente tutorial para definir tu palabra y tus estándares.",last:true}
+ ]:[];
  if(!firstOnly)flow.push(
   guideField("#word","Elige tu palabra del año","Escribe una palabra que resuma la actitud con la que quieres vivir este año. Por ejemplo: constancia."),
   guideField("#oneThing","Define tu principio clave","Anota la acción o cambio que más facilitará el resto de tus metas."),
@@ -294,7 +295,6 @@ function visionGuideDeclarationFlow(firstOnly=false){
   guideField("#nonNegotiables","Define tus no negociables","Anota aquello que protegerás: descanso, familia, salud, tiempo personal u otros valores."),
   {selector:'form[data-form="vision"] button[type="submit"]',title:"Guarda tu declaración",text:"Cuando hayas completado los campos, pulsa este botón para guardar tu visión. La información quedará registrada en tu tablero.",last:true,dismissOnTargetClick:true}
  );
- else flow.push({selector:"#word",title:"Continúa con tus prioridades",text:"Cuando termines de describir tu visión, pasa al siguiente tutorial para definir tu palabra y tus estándares.",last:true});
  return flow;
 }
 function visionGuideGoalFlow(){
@@ -872,5 +872,5 @@ document.addEventListener("keydown",e=>{
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$(".modal-backdrop")?.remove();}});
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($(".vision-guide-overlay")){closeVisionGuide();return;}$(".vision-image-viewer")?.remove();$(".vision-board-fullscreen")?.remove();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(visionCoachFlow.length){closeVisionCoach();return;}if($(".vision-guide-overlay")){closeVisionGuide();return;}$(".vision-image-viewer")?.remove();$(".vision-board-fullscreen")?.remove();}});
 })();
