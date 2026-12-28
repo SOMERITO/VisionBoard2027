@@ -372,3 +372,20 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
  .vision-image-close{top:10px;right:10px;width:44px;height:44px}
 }
 @media(hover:none){.vision-image-hint{opacity:1;transform:none;font-size:9px;left:6px;right:6px;top:6px}.vision-board-grid .vision-tile:hover{transform:rotate(var(--board-tilt,0deg))}}
+
+/* Minimal shuffle control for mixing vision-board photographs. */
+.vision-board-actions{display:flex;align-items:center;gap:8px}
+.vision-mix-button{
+ width:36px;height:36px;min-width:36px;min-height:36px;
+ display:grid;place-items:center;
+ border:1px solid transparent;border-radius:9px;
+ background:transparent;color:var(--muted);
+ cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.vision-mix-button svg{width:16px;height:16px}
+.vision-mix-button:hover{background:#ebe7dc;border-color:var(--line);color:var(--olive);transform:rotate(-8deg)}
+.vision-mix-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){
+ .vision-board-actions{width:100%;justify-content:flex-end}
+ .vision-mix-button{width:42px;height:42px;min-width:42px;min-height:42px}
+}

@@ -180,9 +180,28 @@ function openVisionImage(id){
  viewer.addEventListener("click",event=>{if(!event.target.closest("img"))viewer.remove();});
  document.body.appendChild(viewer);viewer.querySelector(".vision-image-close")?.focus();
 }
+function shuffleVisionPhotos(){
+ const photos=state.vision.images||[];
+ if(photos.length<2){toast("Necesitas al menos dos fotografías para mezclarlas.",true);return;}
+ const photoIds=new Set(photos.map(photo=>photo.id));
+ const items=(data().visionBoard.quotes||[]).concat(photos).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
+ const slots=[],photoSequence=[];
+ items.forEach((item,index)=>{if(photoIds.has(item.id)){slots.push(index);photoSequence.push(item);}});
+ const mixed=photoSequence.slice();
+ for(let i=mixed.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [mixed[i],mixed[j]]=[mixed[j],mixed[i]];
+ }
+ if(mixed.every((item,index)=>item.id===photoSequence[index].id))mixed.unshift(mixed.pop());
+ slots.forEach((slot,index)=>{items[slot]=mixed[index];});
+ items.forEach((item,index)=>{item.order=index;});
+ save();
+ refresh();
+ toast("Fotografías mezcladas. Tus frases mantienen su posición.");
+}
 function renderVision(){
  const v=state.vision,d=data(),quotes=(d.visionBoard.quotes||[]).slice(),images=(v.images||[]).slice(),hasBoard=images.length+quotes.length>0;
- const boardAction=hasBoard?'<button class="btn btn-secondary btn-small vision-fullscreen-trigger" data-ext-action="open-full-board">'+icon("image")+' Ver vision board completo</button>':"";
+ const boardAction=hasBoard?'<div class="vision-board-actions">'+(images.length>1?'<button type="button" class="vision-mix-button" data-ext-action="shuffle-vision-photos" title="Mezclar fotografías" aria-label="Mezclar fotografías">'+icon("shuffle")+'</button>':"")+'<button class="btn btn-secondary btn-small vision-fullscreen-trigger" data-ext-action="open-full-board">'+icon("image")+' Ver vision board completo</button></div>':"";
  return pageHead("01 · DIRECCIÓN","La vida que quieres construir.","Tu tablero visual es tu espacio para adjuntar fotografías, guardar frases y representar la vida que quieres construir.")+
  '<div class="vision-upload-hero"><div class="vision-upload-copy"><div class="eyebrow">TU TABLERO VISUAL</div><h2>Empieza por tus fotografías.</h2><p>Sube imágenes desde tu celular, tablet o computadora. Puedes elegir varias a la vez, arrastrarlas aquí o pegarlas desde el portapapeles.</p><div class="vision-upload-count">'+images.length+' '+(images.length===1?"fotografía añadida":"fotografías añadidas")+'</div></div><button class="btn vision-upload-button" data-ext-action="pick-vision-images">'+icon("image")+' Adjuntar fotos</button></div>'+
  '<input id="board-image-input" class="visually-hidden-input" type="file" accept="image/*" multiple aria-label="Seleccionar fotografías para mi vision board">'+
@@ -393,6 +412,7 @@ function handleExtAction(action,target){
  else if(action==="close-full-board")$(".vision-board-fullscreen")?.remove();
  else if(action==="preview-vision-image")openVisionImage(target.dataset.id);
  else if(action==="close-vision-image")$(".vision-image-viewer")?.remove();
+ else if(action==="shuffle-vision-photos")shuffleVisionPhotos();
  else if(action==="pick-vision-images")$("#board-image-input")?.click();
  else if(action==="new-transaction")openAddTransaction();
  else if(action==="new-budget")openBudget();
