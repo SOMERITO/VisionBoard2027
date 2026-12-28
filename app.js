@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "2.0.0";
 const DB_NAME = "VisionBoard2027";
 const DB_STORE = "workspace";
 const STORAGE_KEY = "visionboard2027_backup_v1";
@@ -32,6 +32,7 @@ const DEFAULT_STATE = {
   habitLogs: {},
   reviews: [],
   commitment: "",
+  extensions: {},
   ui: { page:"inicio", habitMonth:"2027-01", weekOffset:0 }
 };
 
@@ -109,6 +110,7 @@ function normalize(data){
   merged.career=Object.assign(clone(DEFAULT_STATE.career),merged.career||{});
   merged.career.quarters=Object.assign({},DEFAULT_STATE.career.quarters,merged.career.quarters||{});
   merged.finances=Object.assign(clone(DEFAULT_STATE.finances),merged.finances||{});
+  merged.extensions=Object.assign({},merged.extensions||{});
   merged.ui=Object.assign(clone(DEFAULT_STATE.ui),merged.ui||{});
   ["goals","tasks","habits","reviews"].forEach(key=>{if(!Array.isArray(merged[key]))merged[key]=[];});
   if(!merged.habitLogs||typeof merged.habitLogs!=="object")merged.habitLogs={};
@@ -179,11 +181,14 @@ function queueSave(){
     setSaveState(ok?"Guardado en este dispositivo":"No se pudo guardar");
   },220);
 }
-function pageTitle(id){const info=PAGE_INFO[id]||PAGE_INFO.inicio;return '<div class="page-head"><div><div class="eyebrow">'+info[0]+'</div><h1 class="page-title">'+info[1]+'</h1><p class="page-description">'+info[2]+'</p></div><div class="date-label">'+new Intl.DateTimeFormat("es-PE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())+'</div></div>';}
+function pageTitle(id){const info=PAGE_INFO[id]||(window.VisionBoardExtensions&&window.VisionBoardExtensions.pageInfo&&window.VisionBoardExtensions.pageInfo[id])||PAGE_INFO.inicio;return '<div class="page-head"><div><div class="eyebrow">'+info[0]+'</div><h1 class="page-title">'+info[1]+'</h1><p class="page-description">'+info[2]+'</p></div><div class="date-label">'+new Intl.DateTimeFormat("es-PE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())+'</div></div>';}
 function navButton(item,active){return '<button class="nav-item '+(active?"active":"")+'" data-page="'+item.id+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}
 function renderShell(){
-  const side= NAV.map(group=>'<div class="nav-label">'+group.group+'</div><div class="nav-list">'+group.items.map(item=>navButton(item,state.ui.page===item.id)).join("")+'</div>').join("");
-  const active=ALL_NAV.find(item=>item.id===state.ui.page)||ALL_NAV[0];
+  const extensionNav=window.VisionBoardExtensions&&window.VisionBoardExtensions.navItems?window.VisionBoardExtensions.navItems:[];
+  const side= NAV.map(group=>'<div class="nav-label">'+group.group+'</div><div class="nav-list">'+group.items.map(item=>navButton(item,state.ui.page===item.id)).join("")+'</div>').join("")+
+    (extensionNav.length?'<div class="nav-label">TU VIDA EN EQUILIBRIO</div><div class="nav-list">'+extensionNav.map(item=>navButton(item,state.ui.page===item.id)).join("")+'</div>':"");
+  const mobileItems=ALL_NAV.concat(extensionNav);
+  const active=mobileItems.find(item=>item.id===state.ui.page)||ALL_NAV[0];
   const initial=(state.profile.name||"M").trim().charAt(0).toUpperCase()||"M";
   $("#app").innerHTML=
   '<div class="app-shell">'+
@@ -203,13 +208,14 @@ function renderShell(){
       '<section class="content">'+renderPage()+'</section>'+
     '</main>'+
     '<nav class="mobile-bottom">'+
-      ['inicio','vision','goals','weekly','habits'].map(id=>{const item=ALL_NAV.find(n=>n.id===id);return '<button data-page="'+id+'" class="'+(state.ui.page===id?"active":"")+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>';}).join("")+
+      mobileItems.map(item=>'<button data-page="'+item.id+'" class="'+(state.ui.page===item.id?"active":"")+'">'+icon(item.icon)+'<span>'+item.label+'</span></button>').join("")+
     '</nav>'+
   '</div>';
 }
 function renderPage(){
   const renderers={inicio:renderDashboard,vision:renderVision,ideal:renderIdealDay,career:renderCareer,finances:renderFinances,goals:renderGoals,weekly:renderWeekly,habits:renderHabits,reviews:renderReviews,commitment:renderCommitment};
-  return (renderers[state.ui.page]||renderDashboard)();
+  const extensionRenderer=window.VisionBoardExtensions&&window.VisionBoardExtensions.renderers&&window.VisionBoardExtensions.renderers[state.ui.page];
+  return extensionRenderer?extensionRenderer():(renderers[state.ui.page]||renderDashboard)();
 }
 function cardTitle(title,kicker,action){return '<div class="card-title-row"><div><div class="card-kicker">'+(kicker||"")+'</div><h2 class="card-title">'+title+'</h2></div>'+(action||"")+'</div>';}
 function progressBar(value,gold=false){return '<div class="progress '+(gold?"gold":"")+'"><span style="width:'+clamp(value,0,100)+'%"></span></div>';}
@@ -547,6 +553,15 @@ function handleProgress(event){
   const goal=state.goals.find(g=>g.id===input.dataset.goalProgress);
   if(goal){goal.progress=clamp(input.value,0,100);queueSave();renderShell();}
 }
+window.VisionBoard = {
+  getState:()=>state,
+  save:async()=>{const ok=await LocalFirstStore.save(state);setSaveState(ok?"Guardado en este dispositivo":"No se pudo guardar");return ok;},
+  queueSave,
+  render:renderShell,
+  navigate:id=>{state.ui.page=id;renderShell();window.scrollTo({top:0,behavior:"smooth"});},
+  toast,
+  uid,today,localISO,dateText,monthText,money,escapeHTML,icon,field,formActions,cardTitle,metricCard,progressBar,emptyState,weekDates
+};
 function setupEvents(){
   document.addEventListener("click",handleClick);
   document.addEventListener("submit",event=>{
