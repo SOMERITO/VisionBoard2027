@@ -154,9 +154,9 @@ function visionBoardMarkup(editable=true){
  return items.map((item,index)=>{
   const rotation=rotations[index%rotations.length],order=editable?(Number(item.order)||0):index;
   if(Object.prototype.hasOwnProperty.call(item,"data")){
-   const size=["small","medium","large"].includes(item.size)?item.size:"medium",label=item.caption||item.name||item.category||"Mi visión";
+   const size=["small","medium","large"].includes(item.size)?item.size:"medium",label=item.caption||item.category||"Mi visión";
    return '<article class="vision-tile collage-'+size+'" '+(editable?'draggable="true" data-board-item="'+esc(item.id)+'"':"")+' style="--board-order:'+order+';--board-tilt:'+rotation+'deg">'+
-    '<button type="button" class="vision-image-open" data-ext-action="preview-vision-image" data-id="'+esc(item.id)+'" aria-label="Ver fotografía completa: '+esc(item.name||label)+'"><img src="'+item.data+'" alt="'+esc(item.name||"Imagen de visión")+'"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
+    '<button type="button" class="vision-image-open" data-ext-action="preview-vision-image" data-id="'+esc(item.id)+'" aria-label="Ver fotografía completa"><img src="'+item.data+'" alt="'+esc(item.caption||item.category||"Fotografía de mi visión")+'"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
     '<div class="vision-tile-caption">'+esc(label)+'</div>'+
     (editable?'<button class="size-toggle" data-ext-action="cycle-image-size" data-id="'+esc(item.id)+'">Tamaño</button><button class="size-toggle vision-category-toggle" data-ext-action="categorize-image" data-id="'+esc(item.id)+'">Categoría</button><button class="photo-remove" data-ext-delete-image="'+esc(item.id)+'" aria-label="Eliminar fotografía">×</button>':"")+
    '</article>';
@@ -176,7 +176,7 @@ function openVisionBoard(){
 function openVisionImage(id){
  const item=(state.vision.images||[]).find(image=>image.id===id);if(!item)return;
  const viewer=document.createElement("div");viewer.className="vision-image-viewer";
- viewer.innerHTML='<button type="button" class="vision-image-close" data-ext-action="close-vision-image" aria-label="Cerrar fotografía">×</button><figure><img src="'+item.data+'" alt="'+esc(item.name||"Fotografía de mi vision board")+'"><figcaption>'+esc(item.caption||item.name||item.category||"Mi visión")+'</figcaption></figure>';
+ viewer.innerHTML='<button type="button" class="vision-image-close" data-ext-action="close-vision-image" aria-label="Cerrar fotografía">×</button><figure><img src="'+item.data+'" alt="'+esc(item.caption||item.category||"Fotografía de mi vision board")+'"><figcaption>'+esc(item.caption||item.category||"Mi visión")+'</figcaption></figure>';
  viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.remove();});
  document.body.appendChild(viewer);viewer.querySelector(".vision-image-close")?.focus();
 }
