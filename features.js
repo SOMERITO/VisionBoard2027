@@ -228,8 +228,8 @@ function renderVisionGuide(){
   '<div class="vision-guide-progress-wrap"><div class="vision-guide-progress-meta"><span>PASO '+String(visionGuideStep+1).padStart(2,"0")+' DE '+String(total).padStart(2,"0")+'</span><strong>'+progress+'%</strong></div><div class="vision-guide-progress"><span style="width:'+progress+'%"></span></div></div>'+
   '<main class="vision-guide-content"><div class="vision-guide-kicker">'+step.kicker+'</div><h2 id="vision-guide-title">'+step.title+'</h2><p class="vision-guide-intro">'+step.intro+'</p><div class="vision-guide-body">'+step.body+'</div></main>'+
   '<footer class="vision-guide-footer"><button type="button" class="btn btn-secondary vision-guide-prev" data-ext-action="vision-guide-prev" '+(visionGuideStep===0?"disabled":"")+'>'+icon("chevronLeft")+' Anterior</button>'+
-  '<div class="vision-guide-footer-actions">'+(step.action?'<button type="button" class="btn btn-secondary vision-guide-shortcut" data-ext-action="'+step.action+'">'+step.label+'</button>':"")+
-  '<button type="button" class="btn vision-guide-next" data-ext-action="'+(visionGuideStep===total-1?"close-vision-guide":"vision-guide-next")+'">'+(visionGuideStep===total-1?"Terminar":'Siguiente '+icon("arrow"))+'</button></div></footer></section>';
+  '<div class="vision-guide-footer-actions">'+(step.action?'<button type="button" class="btn vision-guide-shortcut" data-ext-action="'+step.action+'">'+step.label+'</button>':"")+
+  '<button type="button" class="btn btn-secondary vision-guide-next" data-ext-action="'+(visionGuideStep===total-1?"close-vision-guide":"vision-guide-next")+'">'+(visionGuideStep===total-1?"Terminar":'Seguir leyendo '+icon("arrow"))+'</button></div></footer></section>';
  overlay.querySelector(".vision-guide-content")?.scrollTo(0,0);
  overlay.querySelector(".vision-guide-close")?.focus();
 }
@@ -240,52 +240,91 @@ function openVisionGuide(){
  renderVisionGuide();
 }
 function advanceVisionGuide(direction){visionGuideStep=Math.max(0,Math.min(VISION_GUIDE_STEPS.length-1,visionGuideStep+direction));renderVisionGuide();}
-let visionCoachFlow=[],visionCoachIndex=0,visionCoachTarget=null;
+let visionCoachFlow=[],visionCoachIndex=0,visionCoachTarget=null,visionCoachTimer=null;
 function clearVisionCoachTarget(){
  if(visionCoachTarget)visionCoachTarget.classList.remove("vision-coach-highlight");
  visionCoachTarget=null;
+ $(".vision-coach-spotlight")?.remove();
  $(".vision-coach-popover")?.remove();
+ window.removeEventListener("scroll",positionVisionCoach,true);
+ window.removeEventListener("resize",positionVisionCoach);
 }
 function closeVisionCoach(showMessage=false){
+ if(visionCoachTimer){clearTimeout(visionCoachTimer);visionCoachTimer=null;}
  clearVisionCoachTarget();visionCoachFlow=[];visionCoachIndex=0;
  if(showMessage)toast("Acompañamiento finalizado. Puedes continuar completando el formulario.");
 }
+function positionVisionCoach(){
+ if(!visionCoachTarget||!visionCoachTarget.isConnected)return;
+ const rect=visionCoachTarget.getBoundingClientRect();
+ const spotlight=$(".vision-coach-spotlight");
+ if(spotlight){
+  spotlight.style.top=Math.max(3,rect.top-7)+"px";
+  spotlight.style.left=Math.max(3,rect.left-7)+"px";
+  spotlight.style.width=Math.max(18,rect.width+14)+"px";
+  spotlight.style.height=Math.max(18,rect.height+14)+"px";
+ }
+ const pop=$(".vision-coach-popover");
+ if(pop){
+  const needsTop=rect.bottom+pop.offsetHeight+28>window.innerHeight;
+  pop.style.top=needsTop?"calc(12px + env(safe-area-inset-top,0px))":"auto";
+  pop.style.bottom=needsTop?"auto":"calc(18px + env(safe-area-inset-bottom,0px))";
+ }
+}
+function renderVisionCoachPopover(step,index,missing=false){
+ const pop=document.createElement("aside");pop.className="vision-coach-popover";pop.setAttribute("role","status");
+ const action=missing?"vision-coach-retry":step.activate?"vision-coach-activate":step.last?"vision-coach-exit":"vision-coach-next";
+ const label=missing?"Volver a buscar":step.activate?(step.buttonLabel||"Abrir este formulario"):step.last?"Terminar":"Siguiente";
+ const message=missing?"No encontré ese control todavía. Comprueba que estás en la sección correcta y vuelve a intentarlo.":step.text;
+ pop.innerHTML='<div class="vision-coach-topline"><span>ACOMPAÑAMIENTO · '+String(index+1).padStart(2,"0")+' / '+String(visionCoachFlow.length).padStart(2,"0")+'</span><button type="button" class="vision-coach-dismiss" data-ext-action="vision-coach-exit" aria-label="Cerrar indicación">×</button></div>'+
+  '<strong class="vision-coach-title">'+(missing?"No pude ubicar este elemento":step.title)+'</strong><p>'+message+'</p>'+
+  '<div class="vision-coach-actions"><button type="button" class="vision-coach-exit-link" data-ext-action="vision-coach-exit">Salir</button>'+
+  '<button type="button" class="btn vision-coach-next" data-ext-action="'+action+'">'+label+'</button></div>';
+ document.body.appendChild(pop);
+ positionVisionCoach();
+}
 function showVisionCoachStep(index,retry=0){
+ if(visionCoachTimer){clearTimeout(visionCoachTimer);visionCoachTimer=null;}
  clearVisionCoachTarget();visionCoachIndex=index;
  const step=visionCoachFlow[index];
  if(!step){closeVisionCoach(true);return;}
  const target=document.querySelector(step.selector);
- if(!target){
-  if(retry<12){setTimeout(()=>showVisionCoachStep(index,retry+1),120);return;}
-  toast("No encontré el control indicado. Comprueba que sigues en la sección correcta.",true);closeVisionCoach();return;
+ const visible=target&&target.getClientRects().length>0;
+ if(!visible){
+  if(retry<40){visionCoachTimer=setTimeout(()=>showVisionCoachStep(index,retry+1),100);return;}
+  renderVisionCoachPopover(step,index,true);return;
  }
- visionCoachTarget=target;target.classList.add("vision-coach-highlight");
- target.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"});
- const pop=document.createElement("aside");pop.className="vision-coach-popover";pop.setAttribute("role","status");
- pop.innerHTML='<div class="vision-coach-topline"><span>ACOMPAÑAMIENTO · '+String(index+1).padStart(2,"0")+' / '+String(visionCoachFlow.length).padStart(2,"0")+'</span><button type="button" class="vision-coach-dismiss" data-ext-action="vision-coach-exit" aria-label="Cerrar indicación">×</button></div>'+
-  '<strong class="vision-coach-title">'+step.title+'</strong><p>'+step.text+'</p>'+
-  '<div class="vision-coach-actions"><button type="button" class="vision-coach-exit-link" data-ext-action="vision-coach-exit">Salir</button>'+
-  '<button type="button" class="btn vision-coach-next" data-ext-action="'+(step.activate?"vision-coach-activate":step.last?"vision-coach-exit":"vision-coach-next")+'">'+(step.activate?(step.buttonLabel||"Abrir este formulario"):step.last?"Entendido":"Siguiente")+'</button></div>';
- document.body.appendChild(pop);
+ visionCoachTarget=target;
+ target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center",inline:"nearest"});
+ visionCoachTimer=setTimeout(()=>{
+  visionCoachTimer=null;
+  if(!target.isConnected){showVisionCoachStep(index,0);return;}
+  const spotlight=document.createElement("div");spotlight.className="vision-coach-spotlight";spotlight.setAttribute("aria-hidden","true");
+  document.body.appendChild(spotlight);
+  renderVisionCoachPopover(step,index,false);
+  window.addEventListener("scroll",positionVisionCoach,true);
+  window.addEventListener("resize",positionVisionCoach);
+  positionVisionCoach();
+ },480);
 }
 function startVisionCoach(flow,page=null){
  closeVisionCoach();visionCoachFlow=flow;
- const startFlow=()=>setTimeout(()=>showVisionCoachStep(0),180);
- if(page&&state.ui.page!==page){state.ui.page=page;save();refresh();setTimeout(startFlow,220);}
- else startFlow();
+ if(page&&state.ui.page!==page)api.navigate(page);
+ visionCoachTimer=setTimeout(()=>showVisionCoachStep(0),90);
 }
 function advanceVisionCoach(activate=false){
  const step=visionCoachFlow[visionCoachIndex];if(!step)return;
  if(activate){
-  const target=document.querySelector(step.selector);if(!target){showVisionCoachStep(visionCoachIndex);return;}
-  target.click();setTimeout(()=>showVisionCoachStep(visionCoachIndex+1),260);
+  const target=document.querySelector(step.selector);
+  if(!target){showVisionCoachStep(visionCoachIndex);return;}
+  target.click();
+  visionCoachTimer=setTimeout(()=>showVisionCoachStep(visionCoachIndex+1),180);
  }else showVisionCoachStep(visionCoachIndex+1);
 }
 function guideField(selector,title,text){return {selector,title,text};}
 function visionGuideDeclarationFlow(firstOnly=false){
  const flow=firstOnly?[
-  guideField("#description","Describe tu visión","Escribe cómo quieres que sea tu vida al terminar 2027. Hazlo en presente y reúne aquí tus prioridades personales."),
-  {selector:"#word",title:"Continúa con tus prioridades",text:"Cuando termines de describir tu visión, pasa al siguiente tutorial para definir tu palabra y tus estándares.",last:true}
+  {selector:"#description",title:"Describe tu visión",text:"Escribe cómo quieres que sea tu vida al terminar 2027. Hazlo en presente y reúne aquí tus prioridades personales.",last:true}
  ]:[];
  if(!firstOnly)flow.push(
   guideField("#word","Elige tu palabra del año","Escribe una palabra que resuma la actitud con la que quieres vivir este año. Por ejemplo: constancia."),
@@ -580,6 +619,7 @@ function handleExtAction(action,target){
  else if(action==="vision-guide-prev")advanceVisionGuide(-1);
  else if(action==="vision-coach-next")advanceVisionCoach(false);
  else if(action==="vision-coach-activate")advanceVisionCoach(true);
+ else if(action==="vision-coach-retry")showVisionCoachStep(visionCoachIndex,0);
  else if(action==="vision-coach-exit")closeVisionCoach();
  else if(action.startsWith("vision-guide-"))runVisionGuideShortcut(action,target);
  else if(action==="pick-vision-images")$("#board-image-input")?.click();
