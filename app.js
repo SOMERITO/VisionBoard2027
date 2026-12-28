@@ -214,6 +214,7 @@ function renderShell(){
     '</nav>'+
   '</div>';
   const newSidebar=$(".sidebar");if(newSidebar)newSidebar.scrollTop=savedSidebarScroll;
+  if(state.ui.page==="vision"||document.querySelector(".vision-board-fullscreen"))requestAnimationFrame(reflowVisionBoards);
 }
 function renderPage(){
   const renderers={inicio:renderDashboard,vision:renderVision,ideal:renderIdealDay,career:renderCareer,finances:renderFinances,goals:renderGoals,weekly:renderWeekly,habits:renderHabits,reviews:renderReviews,commitment:renderCommitment};
@@ -267,15 +268,74 @@ function field(label,name,value,options={}){
   return '<div class="field'+full+'"><label for="'+name+'">'+label+'</label><input id="'+name+'" name="'+name+'" type="'+type+'" value="'+escapeHTML(value==null?"":value)+'" placeholder="'+escapeHTML(placeholder)+'" '+(options.min!=null?'min="'+options.min+'"':"")+' '+(options.max!=null?'max="'+options.max+'"':"")+' '+(options.step?'step="'+options.step+'"':"")+' '+(options.required?"required":"")+'>'+help+'</div>';
 }
 function formActions(label){return '<div class="field-actions"><button type="submit" class="btn">'+label+'</button></div>';}
+function reflowVisionBoards(){
+  const grids=Array.from(document.querySelectorAll(".vision-board-grid"));
+  grids.forEach(grid=>{
+    const cards=Array.from(grid.querySelectorAll(".collage-item"));
+    if(!cards.length)return;
+    const gridStyle=getComputedStyle(grid);
+    const horizontalPadding=(parseFloat(gridStyle.paddingLeft)||0)+(parseFloat(gridStyle.paddingRight)||0);
+    const usableWidth=Math.max(1,grid.clientWidth-horizontalPadding);
+    const trackWidth=usableWidth/22;
+
+    const aspectRatio=card=>{
+      const photo=card.querySelector(".vision-image-open img");
+      if(photo&&photo.naturalWidth>0&&photo.naturalHeight>0)return photo.naturalWidth/photo.naturalHeight;
+      if(card.classList.contains("vision-quote")){
+        const length=card.querySelector("p")?.textContent?.length||0;
+        return Math.max(.72,Math.min(1.08,1.02-length/260));
+      }
+      const storedWidth=Number(card.dataset.imageWidth)||0;
+      const storedHeight=Number(card.dataset.imageHeight)||0;
+      return storedWidth>0&&storedHeight>0?storedWidth/storedHeight:1;
+    };
+
+    const placeColumns=(columns,starts,span,rowHeight,overlapRows,prefix)=>{
+      const nextRows=Array(columns).fill(0);
+      const initialOffsets=columns===3?[1,3,2]:[1,3];
+      cards.forEach((card,index)=>{
+        const column=index%columns;
+        const ratio=Math.max(.25,aspectRatio(card));
+        const tileWidth=trackWidth*span;
+        const rows=Math.max(12,Math.ceil(tileWidth/(ratio*rowHeight)));
+        const top=nextRows[column]===0?initialOffsets[column]:Math.max(1,nextRows[column]-overlapRows);
+        card.style.setProperty("--"+prefix+"-col",starts[column]);
+        card.style.setProperty("--"+prefix+"-row",top);
+        card.style.setProperty("--"+prefix+"-span",span);
+        card.style.setProperty("--"+prefix+"-rowspan",rows);
+        card.style.setProperty("--board-order",index);
+        nextRows[column]=top+rows;
+      });
+    };
+
+    placeColumns(3,[1,8,15],8,12,4,"board");
+    placeColumns(2,[1,11],12,10,4,"mobile");
+  });
+}
+function rememberVisionImageDimensions(image){
+  if(!image||!image.naturalWidth||!image.naturalHeight)return;
+  const card=image.closest(".vision-tile");
+  const control=image.closest(".vision-image-open");
+  const id=card?.dataset.boardItem||control?.dataset.imageId||control?.dataset.id||"";
+  const item=(state.vision.images||[]).find(photo=>photo.id===id);
+  if(item&&(Number(item.width)!==image.naturalWidth||Number(item.height)!==image.naturalHeight)){
+    item.width=image.naturalWidth;
+    item.height=image.naturalHeight;
+    queueSave();
+  }
+  if(card){
+    card.dataset.imageWidth=image.naturalWidth;
+    card.dataset.imageHeight=image.naturalHeight;
+  }
+  reflowVisionBoards();
+}
 function renderVision(){
   const v=state.vision,images=v.images||[];
   const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
   const photos=images.map((img,index)=>{
-    const desktopCol=[1,8,15][index%3],desktopRow=1+Math.floor(index/3)*14+(index%3===1?2:0);
-    const mobileCol=index%2===0?1:11,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
     const tilt=rotations[index%rotations.length];
-    return '<article class="vision-tile collage-item" style="--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:12;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+tilt+'deg">'+
-      '<button type="button" class="vision-image-open" data-action="preview-vision-image" data-image-id="'+img.id+'" aria-label="Ver fotografía completa"><img src="'+img.data+'" alt="Fotografía de mi visión"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
+    return '<article class="vision-tile collage-item" data-board-item="'+img.id+'" data-image-width="'+(img.width||"")+'" data-image-height="'+(img.height||"")+'" style="--board-order:'+index+';--board-tilt:'+tilt+'deg">'+
+      '<button type="button" class="vision-image-open" data-action="preview-vision-image" data-image-id="'+img.id+'" aria-label="Ver fotografía completa"><img src="'+img.data+'" width="'+(img.width||"")+'" height="'+(img.height||"")+'" alt="Fotografía de mi visión"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
       '<button class="photo-remove" data-remove-image="'+img.id+'" aria-label="Eliminar fotografía">×</button>'+
     '</article>';
   }).join("");
@@ -507,11 +567,11 @@ async function compressImage(file){
   const max=1200,scale=Math.min(1,max/Math.max(image.width,image.height));
   const canvas=document.createElement("canvas");canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
   canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
-  return canvas.toDataURL("image/jpeg",.78);
+  return {data:canvas.toDataURL("image/jpeg",.78),width:canvas.width,height:canvas.height};
 }
 async function addImages(files){
   for(const file of Array.from(files).slice(0,8)){
-    try{const data=await compressImage(file);state.vision.images.push({id:uid(),name:file.name,data});}
+    try{const compressed=await compressImage(file);state.vision.images.push({id:uid(),name:file.name,data:compressed.data,width:compressed.width,height:compressed.height});}
     catch(error){toast(error.message||"No se pudo cargar una imagen.",true);}
   }
   await LocalFirstStore.save(state);renderShell();toast("Imágenes añadidas a tu visión.");
@@ -602,9 +662,11 @@ window.VisionBoard = {
   render:renderShell,
   navigate:id=>{state.ui.page=id;renderShell();},
   toast,
-  uid,today,localISO,dateText,monthText,money,escapeHTML,icon,field,formActions,cardTitle,metricCard,progressBar,emptyState,weekDates
+  uid,today,localISO,dateText,monthText,money,escapeHTML,icon,field,formActions,cardTitle,metricCard,progressBar,emptyState,weekDates,reflowVisionBoards
 };
 function setupEvents(){
+  document.addEventListener("load",event=>{const image=event.target;if(image instanceof HTMLImageElement&&image.matches(".vision-image-open img"))rememberVisionImageDimensions(image);},true);
+  window.addEventListener("resize",reflowVisionBoards,{passive:true});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"){document.querySelector(".vision-image-viewer")?.remove();document.querySelector(".vision-board-fullscreen")?.remove();}});
 
   document.addEventListener("click",handleClick);
