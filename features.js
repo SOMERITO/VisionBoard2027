@@ -823,7 +823,14 @@ document.addEventListener("drop",e=>{
  const [moved]=all.splice(from,1);all.splice(dest,0,moved);all.forEach((x,i)=>x.order=i);state.vision.images.forEach(x=>{const f=all.find(y=>y.id===x.id);if(f)x.order=f.order;});data().visionBoard.quotes.forEach(x=>{const f=all.find(y=>y.id===x.id);if(f)x.order=f.order;});dragId=null;save();refresh();
 });
 document.addEventListener("click",e=>{
- if(visionCoachFlow.length){const step=visionCoachFlow[visionCoachIndex];if(step?.dismissOnTargetClick&&e.target.closest(step.selector))closeVisionCoach();}
+ if(visionCoachFlow.length){
+  const step=visionCoachFlow[visionCoachIndex];
+  if(step?.dismissOnTargetClick&&e.target.closest(step.selector))closeVisionCoach();
+  else if(step?.activate&&e.isTrusted&&e.target.closest(step.selector)){
+   const current=visionCoachIndex;
+   visionCoachTimer=setTimeout(()=>showVisionCoachStep(current+1),180);
+  }
+ }
  const b=e.target.closest("[data-ext-action]");if(b){handleExtAction(b.dataset.extAction,b);return;}
  const subToggle=e.target.closest("[data-ext-toggle-subtask]");if(subToggle){const list=data().goalDetails[subToggle.dataset.extToggleSubtask]?.subtasks||[],item=list.find(x=>x.id===subToggle.dataset.id);if(item){item.done=!item.done;save();refresh();}return;}
  const subDelete=e.target.closest("[data-ext-delete-subtask]");if(subDelete){const list=data().goalDetails[subDelete.dataset.extDeleteSubtask]?.subtasks||[],i=list.findIndex(x=>x.id===subDelete.dataset.id);if(i>=0)list.splice(i,1);save();refresh();return;}
