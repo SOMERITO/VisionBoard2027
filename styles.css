@@ -525,3 +525,68 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
   scroll-behavior:auto!important;
  }
 }
+
+/* Step-by-step Vision Board tutorial. */
+.vision-guide-launch{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:-7px 0 20px;padding:13px 16px;border:1px solid #e1dccf;border-radius:13px;background:linear-gradient(110deg,rgba(233,223,202,.48),rgba(251,250,246,.88) 58%)}
+.vision-guide-launch-copy{display:grid;gap:4px;min-width:0}
+.vision-guide-launch-copy strong{font-size:11px;font-weight:700;color:var(--ink)}
+.vision-guide-launch-copy span{font-size:10px;line-height:1.5;color:var(--muted)}
+.vision-guide-launch-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;padding:9px 13px;min-height:39px;border:1px solid #d8d0bf;border-radius:9px;background:#fffefa;color:#454b3f;font-size:10px;font-weight:700;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.vision-guide-launch-button svg{width:15px;height:15px}
+.vision-guide-launch-button:hover{transform:translateY(-2px);background:#f4efe3;border-color:#c4b58f;box-shadow:0 7px 18px rgba(45,43,34,.08)}
+.vision-guide-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(25,29,24,.68);-webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);animation:vb-overlay-enter 240ms ease both}
+.vision-guide-dialog{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:min(760px,100%);max-height:min(840px,calc(100dvh - 44px));border:1px solid rgba(255,255,255,.52);border-radius:19px;overflow:hidden;background:#fbfaf6;color:#282c25;box-shadow:0 28px 90px rgba(0,0,0,.28);animation:vb-modal-enter 340ms var(--motion-ease) both}
+.vision-guide-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-bottom:1px solid #e9e5dc;background:#f7f5ef}
+.vision-guide-brand{display:flex;align-items:center;gap:11px}
+.vision-guide-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;border:1px solid rgba(185,154,98,.55);color:#a48752;font:22px var(--serif)}
+.vision-guide-brand strong{font:16px var(--serif);font-weight:500}
+.vision-guide-overline{font-size:8px;letter-spacing:.19em;color:#9a895f;margin-bottom:3px}
+.vision-guide-close{width:35px;height:35px;display:grid;place-items:center;border:1px solid #e6e1d6;border-radius:50%;background:#fffefa;color:#6b6e64;font-size:21px;line-height:1;transition:transform .2s ease,background .2s ease}
+.vision-guide-close:hover{transform:rotate(90deg);background:#eeeae0}
+.vision-guide-progress-wrap{padding:15px 25px 0}
+.vision-guide-progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:9px;letter-spacing:.12em;color:#969286}
+.vision-guide-progress-meta strong{color:#686e5b;font-size:10px;letter-spacing:0}
+.vision-guide-progress{height:4px;border-radius:99px;overflow:hidden;background:#ebe7dc}
+.vision-guide-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#899174,#b49a67);transition:width .4s var(--motion-ease)}
+.vision-guide-content{overflow:auto;overscroll-behavior:contain;padding:25px 34px 28px}
+.vision-guide-kicker{font-size:9px;letter-spacing:.18em;font-weight:700;color:#a78c5b;margin-bottom:10px}
+.vision-guide-content h2{font:clamp(25px,3.4vw,34px)/1.13 var(--serif);font-weight:500;letter-spacing:-.025em;margin:0;color:#292d26}
+.vision-guide-intro{max-width:620px;font-size:12px;line-height:1.75;color:#74766d;margin:11px 0 20px}
+.vision-guide-body{font-size:11px;line-height:1.75;color:#56594f}
+.vision-guide-body p{margin:0 0 13px}
+.vision-guide-body strong{color:#353a31;font-weight:700}
+.vision-guide-body ul{display:grid;gap:8px;margin:12px 0 15px;padding-left:19px}
+.vision-guide-body li{padding-left:2px}
+.vision-guide-example,.vision-guide-tip,.vision-guide-warning{margin:16px 0;padding:15px 17px;border-radius:12px;background:#f1eee5;border:1px solid #e6e0d2}
+.vision-guide-example-label{display:block;font-size:8px;letter-spacing:.16em;color:#927b51;font-weight:700;margin-bottom:8px}
+.vision-guide-example blockquote{font:17px/1.55 var(--serif);color:#3b4036;margin:0}
+.vision-guide-example p{margin:3px 0 8px}
+.vision-guide-field{padding:13px 15px;margin:9px 0;border:1px solid #e9e5dc;border-radius:11px;background:#fffefa}
+.vision-guide-field strong{font-size:11px}
+.vision-guide-field p{margin:4px 0;color:#64675d}
+.vision-guide-field span{font-size:10px;color:#918a7a}
+.vision-guide-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.vision-guide-category-grid span{padding:9px 11px;border:1px solid #e9e4d8;border-radius:9px;background:#fffefa;font-size:10px;color:#5e6257}
+.vision-guide-tip{background:#eef0e8;border-color:#e0e4d7}
+.vision-guide-warning{background:#f5eee1;border-color:#e9dec8}
+.vision-guide-finish{padding-top:10px;font:17px/1.5 var(--serif);color:#515845}
+.vision-guide-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 22px;border-top:1px solid #e9e5dc;background:#f7f5ef}
+.vision-guide-footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.vision-guide-prev,.vision-guide-next,.vision-guide-shortcut{min-height:40px}
+@media(max-width:650px){
+ .vision-guide-launch{align-items:flex-start;flex-direction:column;gap:10px;padding:13px}
+ .vision-guide-launch-button{width:100%;min-height:45px}
+ .vision-guide-overlay{padding:10px;align-items:end}
+ .vision-guide-dialog{max-height:calc(100dvh - 20px);border-radius:17px}
+ .vision-guide-header{padding:14px 16px}
+ .vision-guide-progress-wrap{padding:13px 17px 0}
+ .vision-guide-content{padding:21px 19px 24px}
+ .vision-guide-content h2{font-size:27px}
+ .vision-guide-intro{font-size:11px;margin-bottom:16px}
+ .vision-guide-footer{padding:12px 14px;align-items:stretch;flex-wrap:wrap}
+ .vision-guide-prev{min-width:100px}
+ .vision-guide-footer-actions{flex:1}
+ .vision-guide-footer-actions .btn{flex:1;min-width:0;padding-left:9px;padding-right:9px}
+ .vision-guide-category-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.vision-guide-overlay,.vision-guide-dialog{animation:none!important}.vision-guide-progress span{transition:none!important}}
