@@ -269,7 +269,7 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
 .board-add-button input{display:none}
 .vision-board-grid{
  display:grid;
- grid-template-columns:repeat(21,minmax(0,1fr));
+ grid-template-columns:repeat(22,minmax(0,1fr));
  grid-auto-rows:12px;
  grid-auto-flow:row;
  align-items:stretch;
@@ -334,7 +334,7 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
 @media(max-width:760px){
  .vision-board-toolbar{width:100%;flex-direction:column;align-items:stretch}
  .vision-board-toolbar .btn,.vision-board-toolbar .board-add-button{width:100%;min-height:48px;justify-content:center}
- .vision-board-grid{grid-template-columns:repeat(21,minmax(0,1fr));grid-auto-rows:10px;padding:24px 12px 36px}
+ .vision-board-grid{grid-template-columns:repeat(22,minmax(0,1fr));grid-auto-rows:10px;padding:24px 12px 36px}
  .vision-board-grid .vision-tile,.vision-board-grid .vision-quote{grid-column:var(--mobile-col)/span var(--mobile-span);grid-row:var(--mobile-row)/span var(--mobile-rowspan);margin:-6px -7px;border-width:5px}
  .vision-board-grid .vision-quote{padding:13px 10px}
  .vision-board-grid .vision-quote p{font-size:16px;margin:10px 0}

@@ -153,9 +153,9 @@ function visionBoardMarkup(editable=true){
  const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
  return items.map((item,index)=>{
   const desktopCol=[1,8,15][index%3],desktopRow=1+Math.floor(index/3)*14+(index%3===1?2:0);
-  const mobileCol=index%2===0?1:10,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
+  const mobileCol=index%2===0?1:11,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
   const rotation=rotations[index%rotations.length];
-  const layout='--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:11;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+rotation+'deg';
+  const layout='--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:12;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+rotation+'deg';
   if(Object.prototype.hasOwnProperty.call(item,"data")){
    return '<article class="vision-tile collage-item" '+(editable?'draggable="true" data-board-item="'+esc(item.id)+'"':"")+' style="'+layout+'">'+
     '<button type="button" class="vision-image-open" data-ext-action="preview-vision-image" data-id="'+esc(item.id)+'" aria-label="Ver fotografía completa"><img src="'+item.data+'" alt="'+esc(item.caption||item.category||"Fotografía de mi visión")+'"><span class="vision-image-hint">Ver fotografía completa</span></button>'+

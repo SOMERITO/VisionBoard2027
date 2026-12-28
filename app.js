@@ -272,9 +272,9 @@ function renderVision(){
   const rotations=[-1.2,1.1,-.7,1.4,-1,.8];
   const photos=images.map((img,index)=>{
     const desktopCol=[1,8,15][index%3],desktopRow=1+Math.floor(index/3)*14+(index%3===1?2:0);
-    const mobileCol=index%2===0?1:10,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
+    const mobileCol=index%2===0?1:11,mobileRow=1+Math.floor(index/2)*14+(index%2?2:0);
     const tilt=rotations[index%rotations.length];
-    return '<article class="vision-tile collage-item" style="--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:11;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+tilt+'deg">'+
+    return '<article class="vision-tile collage-item" style="--board-col:'+desktopCol+';--board-row:'+desktopRow+';--board-span:8;--board-rowspan:16;--mobile-col:'+mobileCol+';--mobile-row:'+mobileRow+';--mobile-span:12;--mobile-rowspan:17;--board-order:'+index+';--board-tilt:'+tilt+'deg">'+
       '<button type="button" class="vision-image-open" data-action="preview-vision-image" data-image-id="'+img.id+'" aria-label="Ver fotografía completa"><img src="'+img.data+'" alt="Fotografía de mi visión"><span class="vision-image-hint">Ver fotografía completa</span></button>'+
       '<button class="photo-remove" data-remove-image="'+img.id+'" aria-label="Eliminar fotografía">×</button>'+
     '</article>';
