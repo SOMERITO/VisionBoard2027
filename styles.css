@@ -590,3 +590,17 @@ button,.btn,.nav-item,.mobile-bottom button,.more-module-card{touch-action:manip
  .vision-guide-category-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.vision-guide-overlay,.vision-guide-dialog{animation:none!important}.vision-guide-progress span{transition:none!important}}
+
+/* Guided spotlight that points to the real buttons and form fields. */
+.vision-coach-highlight{position:relative!important;z-index:1205!important;outline:3px solid #b69a63!important;outline-offset:5px!important;box-shadow:0 0 0 999px rgba(27,31,26,.39)!important;border-radius:8px!important}
+.vision-coach-popover{position:fixed;z-index:1300;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100vw - 32px));padding:15px 17px 14px;border:1px solid rgba(255,255,255,.7);border-radius:14px;background:#fbfaf6;color:#2f342d;box-shadow:0 15px 48px rgba(0,0,0,.25);animation:vb-modal-enter 260ms var(--motion-ease) both}
+.vision-coach-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:8px;font-weight:700;letter-spacing:.16em;color:#9a895f}
+.vision-coach-dismiss{width:27px;height:27px;border:1px solid #e6e1d6;border-radius:50%;background:#fffefa;color:#686d61;font-size:17px;line-height:1}
+.vision-coach-title{display:block;font:19px/1.25 var(--serif);font-weight:500;color:#30352d}
+.vision-coach-popover p{font-size:11px;line-height:1.65;color:#6b6e64;margin:7px 0 13px}
+.vision-coach-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vision-coach-next{min-height:38px;padding:8px 14px;font-size:10px}
+.vision-coach-exit-link{padding:8px 4px;background:transparent;border:0;color:#8a897e;font-size:10px}
+.vision-coach-exit-link:hover{color:#343a30;text-decoration:underline}
+@media(max-width:650px){.vision-coach-popover{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);padding:13px 14px}.vision-coach-title{font-size:18px}.vision-coach-popover p{font-size:11px}.vision-coach-next{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.vision-coach-popover{animation:none!important}}
