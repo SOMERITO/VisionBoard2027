@@ -177,7 +177,7 @@ function openVisionImage(id){
  const item=(state.vision.images||[]).find(image=>image.id===id);if(!item)return;
  const viewer=document.createElement("div");viewer.className="vision-image-viewer";
  viewer.innerHTML='<button type="button" class="vision-image-close" data-ext-action="close-vision-image" aria-label="Cerrar fotografía">×</button><figure><img src="'+item.data+'" alt="'+esc(item.caption||item.category||"Fotografía de mi vision board")+'"><figcaption>'+esc(item.caption||item.category||"Mi visión")+'</figcaption></figure>';
- viewer.addEventListener("click",event=>{if(event.target===viewer)viewer.remove();});
+ viewer.addEventListener("click",event=>{if(!event.target.closest("img"))viewer.remove();});
  document.body.appendChild(viewer);viewer.querySelector(".vision-image-close")?.focus();
 }
 function renderVision(){

@@ -371,7 +371,7 @@ function showVisionPhoto(id){
   const item=(state.vision.images||[]).find(image=>image.id===id);if(!item)return;
   const overlay=document.createElement("div");overlay.className="vision-image-viewer";
   overlay.innerHTML='<button class="vision-image-close" data-action="close-vision-photo" aria-label="Cerrar fotografía">×</button><figure><img src="'+item.data+'" alt="Fotografía de mi visión"></figure>';
-  overlay.addEventListener("click",event=>{if(event.target===overlay)overlay.remove();});
+  overlay.addEventListener("click",event=>{if(!event.target.closest("img"))overlay.remove();});
   document.body.appendChild(overlay);overlay.querySelector(".vision-image-close")?.focus();
 }
 function renderIdealDay(){
