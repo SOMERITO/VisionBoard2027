@@ -195,14 +195,14 @@ function renderShell(){
   $("#app").innerHTML=
   '<div class="app-shell '+(state.ui.sidebarCollapsed?"sidebar-collapsed":"sidebar-expanded")+'">'+
     '<aside class="sidebar">'+
-      '<div class="brand"><div class="brand-mark">V</div><div><div class="brand-name">Vision Board</div><div class="brand-sub">DOS MIL VEINTISIETE</div></div></div>'+
+      '<div class="brand"><button class="brand-toggle" data-action="toggle-sidebar" title="'+(state.ui.sidebarCollapsed?"Desplegar":"Plegar")+' barra lateral" aria-label="'+(state.ui.sidebarCollapsed?"Desplegar":"Plegar")+' barra lateral" aria-expanded="'+(!state.ui.sidebarCollapsed)+'"><span class="brand-mark" aria-hidden="true">V</span><span class="brand-copy"><span class="brand-name">Vision Board</span><span class="brand-sub">DOS MIL VEINTISIETE</span></span><span class="brand-toggle-icon" aria-hidden="true">'+icon(state.ui.sidebarCollapsed?"chevronRight":"chevronLeft")+'</span></button></div>'+
       side+
       '<div class="sidebar-spacer"></div>'+
       '<div class="sidebar-note"><strong>Un año con intención.</strong>Pequeños pasos. Decisiones claras. Progreso real.</div>'+
       '<div class="sidebar-footer"><div class="avatar">'+escapeHTML(initial)+'</div><div class="user-meta"><strong>'+escapeHTML(state.profile.name||"Mi espacio")+'</strong><span>Mi plan personal · 2027</span></div></div>'+
     '</aside>'+
     '<main class="main">'+
-      '<header class="topbar"><button class="icon-btn sidebar-toggle" data-action="toggle-sidebar" title="Plegar o desplegar barra lateral" aria-label="Plegar o desplegar barra lateral">'+icon("menu")+'</button><div class="mobile-brand"><b>V</b> Vision Board 2027</div><div class="crumb">MI ESPACIO <span class="muted">/</span> <strong>'+active.label.toUpperCase()+'</strong></div>'+
+      '<header class="topbar"><div class="mobile-brand"><b>V</b> Vision Board 2027</div><div class="crumb">MI ESPACIO <span class="muted">/</span> <strong>'+active.label.toUpperCase()+'</strong></div>'+
       '<div class="top-actions"><div class="save-state"><i class="save-dot"></i><span>Guardado en este dispositivo</span></div>'+
       '<button class="icon-btn" data-action="profile" title="Personalizar perfil">'+icon("settings")+'</button>'+
       '<button class="icon-btn" data-action="export" title="Exportar respaldo">'+icon("download")+'</button>'+'<button class="icon-btn" data-action="import" title="Importar respaldo">'+icon("upload")+'</button>'+
