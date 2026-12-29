@@ -3,30 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f1e9">
+  <meta name="theme-color" id="meta-theme-color" content="#f4f1e9">
+  <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vision 2027">
-  <meta name="description" content="Vision Board 2027: diseña tu visión, organiza tus objetivos y mide tu progreso.">
+  <meta name="description" content="Vision Board 2027: diseña tu visión, organiza tus objetivos, cuida tus hábitos y mide tu evolución personal.">
+  <!-- Metadatos Open Graph para compartir con vista previa profesional -->
+  <meta property="og:title" content="Vision Board 2027 — Tu vida, tu plan">
+  <meta property="og:description" content="Espacio editorial de planificación anual, tablero visual, hábitos, finanzas y evolución personal.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Vision Board 2027 — Tu vida, tu plan">
+  <meta name="twitter:description" content="Convierte tu visión en metas concretas, hábitos constantes y progreso medible.">
   <title>Vision Board 2027 — Tu vida, tu plan</title>
+  <!-- Favicons vectoriales y compatibilidad con dispositivos Apple y PWA -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="alternate icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <!-- Tipografías editoriales -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23272a24'/%3E%3Ctext x='50' y='67' font-size='58' text-anchor='middle' fill='%23d9bd83' font-family='Georgia'%3EV%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+  <!-- Enlace accesible para navegación con teclado -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <!-- Contenedor raíz de la aplicación -->
   <div id="app">
-    <div class="boot-screen">
-      <div class="boot-mark">V</div>
-      <p>Preparando tu espacio...</p>
+    <!-- Pantalla editorial de arranque con motion graphics vectoriales -->
+    <div class="boot-screen" role="status" aria-live="polite">
+      <div class="boot-emblem" aria-hidden="true">
+        <svg class="boot-svg" viewBox="0 0 120 120" width="96" height="96">
+          <circle class="boot-orbit" cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 7"/>
+          <circle class="boot-ring" cx="60" cy="60" r="42" fill="#242821" stroke="#c5a66a" stroke-width="1.6"/>
+          <path class="boot-star" d="M60 27 L62 32.5 L67.5 34.5 L62 36.5 L60 42 L58 36.5 L52.5 34.5 L58 32.5 Z" fill="#dfc287"/>
+          <path class="boot-v" d="M40 48 L60 88 L80 48" fill="none" stroke="#ebd7af" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="boot-brand">Vision Board <span>2027</span></div>
+      <p class="boot-caption">Preparando tu espacio 2027...</p>
+      <div class="boot-bar" aria-hidden="true"><span></span></div>
     </div>
   </div>
-  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- Región de notificaciones flotantes accesibles -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts diferidos: núcleo, módulos extendidos y mejoras profesionales -->
   <script src="./app.js" defer></script>
   <script src="./features.js" defer></script>
+  <script src="./pro-enhancements.js" defer></script>
 </body>
 </html>

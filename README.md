@@ -1,84 +1,67 @@
-# Vision Board 2027
+# Vision Board 2027 (v3.0)
 
-Aplicación personal de planificación, objetivos y evolución. Diseño editorial con experiencia optimizada para celular y tablet.
+Aplicación web editorial de planificación anual, tablero visual, hábitos, finanzas personales y evolución integral. **100% en español**, optimizada para computadora, tablet y celular, y preparada como PWA (Progressive Web App) con arquitectura lista para **Firebase**.
 
-## Navegación y experiencia móvil
+---
 
-- En computadora: barra lateral plegable/desplegable. El menú conserva su posición de desplazamiento al cambiar de módulo.
-- En celular: navegación inferior con cinco accesos principales y una pantalla **Más** con todos los módulos.
-- Controles de al menos 44–48 px para facilitar el uso con los dedos.
-- Formularios adaptados a pantallas táctiles y zonas de carga de archivos aptas para galería, cámara o gestor de archivos.
+## Novedades profesionales en la versión 3.0
 
-## Módulos
+- **Favicon e identidad vectorial (`favicon.svg` e `icon.svg`)**: Nuevo isotipo geométrico de inspiración editorial con monograma `V`, estrella de cuatro puntas (dirección/norte 2027) y adaptación automática a pestañas claras y oscuras.
+- **Explicación inteligente en todos los botones (`.vb-tooltip`)**: Al dejar el puntero o enfocar con teclado cualquier botón, casilla, filtro, deslizador o ítem del menú, aparece un tooltip editorial explicando claramente qué hace y su atajo de teclado.
+- **Motion graphics y micro-interacciones**:
+  - Pantalla de arranque SVG animada (órbita punteada, trazado progresivo del monograma y destello dorado).
+  - Hero principal con constelación orbital vectorial y **anillo circular SVG animado**.
+  - Transiciones fluidas con **View Transitions API** (sin el desenfoque anterior al cambiar de pestaña).
+  - **Contadores numéricos animados**, ilustraciones SVG flotantes en estados vacíos y efecto **spotlight** dorado reactivo al puntero en tarjetas.
+  - **Celebración con partículas doradas** y sonido armónico opcional al completar tareas, hábitos, hitos o metas al 100%.
+- **Modo Noche Editorial**: Alterna en un clic entre **Papel editorial** (claro) y **Noche editorial** (oscuro), respetando la preferencia del sistema.
+- **Rueda de la Vida 2027**: Gráfico radar SVG interactivo de 8 dimensiones calculadas en tiempo real (Visión, Objetivos, Hábitos, Finanzas, Aprendizaje, Bienestar, Reflexión y Experiencias) en **Resumen** y **Mi evolución**.
+- **Paleta de comandos y búsqueda global (`Ctrl+K` / `Cmd+K`)**: Salta al instante a cualquiera de los 19 módulos, busca metas/tareas/hábitos/diario/cursos y lanza acciones rápidas.
+- **Estudio de Enfoque Pomodoro**: Temporizador flotante (`25 min`, `50 min`, `Pausa 5 min`) con anillo circular SVG, contador en la barra superior y registro automático en **Aprendizaje**.
+- **Exportador de póster PNG de alta resolución (`2000 × 1400 px`)**: Genera un póster editorial con marcos Polaroid, cinta decorativa, proporción real de cada foto (sin deformar), frases y tu palabra del año.
+- **Diálogos editoriales propios**: Se eliminaron `window.confirm()` y `window.prompt()` en favor de modales accesibles con cierre por `Escape`.
+- **Correcciones clave y edición completa**:
+  - **Finanzas 2.0**: Recupera la sección *Tu norte financiero y meta anual de ahorro*, agrega filtros por tipo (`Todos`, `Ingresos`, `Gastos`, `Ahorros`), alertas de presupuesto (`>85%` y `>100%`) y edición de movimientos, deudas y suscripciones.
+  - **Objetivos anuales**: Recupera las 4 tarjetas KPI superiores, muestra descripciones, añade filtros por trimestre (`Todos`, `Q1`–`Q4`) y edición de metas.
+  - **Planificador semanal**: Recupera las casillas de completado por tarea, resalte del día actual, botón *Esta semana* y tarjeta de *Prioridades altas de la semana*.
+  - **Mi visión**: Filtros por categoría sobre el collage y editor modal de leyenda/categoría en fotos y frases.
+  - **Revisión mensual**: Se corrigió el botón *Nueva revisión* para abrir su propio formulario en lugar del diario.
 
-- Resumen / Dashboard 2.0.
-- Mi visión y tablero visual: adjuntar fotografías desde el dispositivo, varias a la vez; arrastrar y soltar en escritorio; pegar imágenes desde el portapapeles cuando el navegador lo permite; añadir frases, ordenar y cambiar el tamaño de las tarjetas; exportar PNG.
-- Mi día ideal.
-- Carrera y proyectos.
-- Finanzas 2.0: ingresos, gastos, ahorros, categorías, presupuestos mensuales, deudas y suscripciones.
-- Objetivos anuales: avance, hitos, subtareas y enlaces de evidencia.
-- Planificador semanal y calendario mensual, semanal y diario.
-- Hábitos: calendario de cumplimiento, estadísticas, rachas, metas semanales, recompensas y notas de obstáculos.
-- Revisión mensual y compromiso personal.
-- Aprendizaje: cursos, progreso y sesiones de estudio.
-- Bienestar: actividad y descanso (registro personal, no diagnóstico).
-- Diario personal.
-- Viajes y experiencias.
-- Hitos y logros.
-- Mi evolución e informes imprimibles.
-- Recordatorios: tareas vencidas, eventos y pagos pendientes.
-- Cuenta y sincronización opcional con Supabase.
+---
 
-## Adjuntar fotografías al Vision Board
+## Preparado para Firebase (y compatible con Supabase)
 
-Abre **Mi visión** desde el menú lateral o desde la navegación inferior. En la parte superior aparece **Adjuntar fotos** y una zona punteada que dice **Arrastra tus fotos hasta aquí**. En celular/tablet toca **Adjuntar fotos** o **Elegir fotografías** y selecciona imágenes desde la galería, cámara o archivos. Puedes seleccionar varias.
+En el módulo **Cuenta y sincronización** tienes disponible la arquitectura unificada `window.VisionBoardCloud`:
 
-En computadora también puedes arrastrar archivos de imagen a la zona punteada. En navegadores compatibles, puedes pegar imágenes con Ctrl+V / Cmd+V cuando estés en el módulo Mi visión. Las imágenes se comprimen en el navegador antes de guardarse.
+1. **Local-First (activo por defecto)**: Tus datos se guardan en `IndexedDB` con espejo en `localStorage`. Compatibilidad 100% conservada con versiones anteriores (`DB_NAME: "VisionBoard2027"`).
+2. **Firebase Auth + Cloud Firestore**: Incluye el formulario para guardar localmente tu configuración (`apiKey`, `projectId`, `authDomain`, `appId`) y la interfaz estándar `window.VisionBoardCloud.registerProvider("firebase", { push, pull })` lista para conectar cuando añadas el SDK de Firebase.
+3. **Supabase (compatible)**: Conserva el conector opcional existente junto con `SUPABASE_SETUP.sql`.
+
+---
+
+## Estructura del proyecto
+
+- `index.html` — Estructura base, metadatos Open Graph, favicon vectorial y pantalla de arranque animada.
+- `favicon.svg` — Favicon vectorial adaptativo para pestañas de navegador.
+- `icon.svg` — Isotipo vectorial de alta resolución para PWA.
+- `manifest.json` — Manifiesto PWA con accesos directos (`shortcuts`).
+- `sw.js` — Service Worker (`visionboard2027-v30`) tolerante a recursos binarios opcionales.
+- `styles.css` — Sistema de diseño editorial, modo noche, tooltips, paleta `Ctrl+K`, Pomodoro y animaciones.
+- `app.js` — Núcleo de estado, IndexedDB, tema, View Transitions, diálogos de confirmación y modales base.
+- `features.js` — Módulos extendidos unificados, tutorial interactivo, exportador PNG Pro y arquitectura cloud.
+- `pro-enhancements.js` — Motor de tooltips explicativos, motion graphics, Rueda de la Vida 2027, `Ctrl+K` y Pomodoro.
+- `SUPABASE_SETUP.sql` — Esquema SQL opcional con políticas RLS para Supabase.
+
+> **Nota sobre iconos PNG**: Si subes esta carpeta a tu repositorio de GitHub (`https://github.com/SOMERITO/VisionBoard2027`), conserva los archivos binarios `icon-192.png` e `icon-512.png` existentes en la raíz del repositorio para compatibilidad completa con iOS y Android.
+
+---
 
 ## Ejecutar localmente
 
-No hay dependencias de compilación. Sirve la carpeta con un servidor local:
+No requiere compilación ni dependencias de npm. Desde la carpeta del proyecto ejecuta:
 
 ```bash
 python -m http.server 8000
 ```
 
-Abre http://localhost:8000. Para instalar la PWA y usar el service worker necesitas HTTPS o localhost.
-
-## Instalar en celular o tablet
-
-- **Android:** abre la página en Chrome y elige “Instalar aplicación” o “Añadir a pantalla de inicio” desde el menú del navegador.
-- **iPhone/iPad:** abre la página en Safari, pulsa Compartir y elige “Añadir a pantalla de inicio”.
-
-La disponibilidad del aviso de instalación depende del navegador y de que GitHub Pages haya terminado de desplegar la versión actualizada.
-
-## Almacenamiento y respaldos
-
-La aplicación guarda el estado en IndexedDB y usa localStorage como respaldo secundario cuando el tamaño lo permite. Desde la barra superior puedes exportar e importar una copia JSON. Las imágenes del vision board se comprimen en el navegador antes de guardarse.
-
-**Importante:** el almacenamiento local pertenece al perfil del navegador y dispositivo. Borrar los datos del navegador o cambiar de dispositivo puede hacer que no estén disponibles; conserva respaldos JSON.
-
-## Activar GitHub Pages
-
-En Settings → Pages, selecciona Deploy from a branch, rama `main`, carpeta `/(root)` y guarda. GitHub Pages publicará la web al finalizar el despliegue.
-
-## Activar la sincronización con Supabase (opcional)
-
-La integración está preparada, pero no está conectada hasta que configures tu proyecto y credenciales:
-
-1. Crea un proyecto en Supabase.
-2. Abre SQL Editor y ejecuta el archivo `SUPABASE_SETUP.sql`.
-3. En Project Settings → API copia Project URL y la clave pública `anon` (no uses service_role).
-4. En Vision Board abre Cuenta y sincronización y pega URL y anon key.
-5. Crea una cuenta o inicia sesión.
-6. Para subir el estado actual selecciona “Subir datos locales”. En otro dispositivo, inicia sesión y usa “Descargar datos de nube”.
-
-La tabla usa Row Level Security y cada usuario solo puede leer o escribir su propia fila. La descarga de la nube reemplaza el estado local; exporta un respaldo antes de hacerlo. No hay sincronización automática en segundo plano ni resolución automática de conflictos.
-
-## Notificaciones
-
-El centro de recordatorios identifica pendientes al abrir la aplicación. Puedes habilitar notificaciones del navegador para mostrar un resumen manual. Las notificaciones push con la aplicación cerrada requieren un servicio push y backend que no forman parte de esta versión.
-
-## Privacidad
-
-La aplicación no envía datos a un servidor mientras no configures Supabase y ejecutes manualmente la sincronización. Diario, finanzas y bienestar son datos personales: protege el dispositivo y conserva copias de seguridad.
+Y abre `http://localhost:8000` en tu navegador.

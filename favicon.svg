@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Vision Board 2027">
+  <!-- Favicon vectorial editorial de Vision Board 2027 -->
+  <style>
+    .fondo { fill: #242821; }
+    .marco-ext { fill: none; stroke: #c5a66a; stroke-width: 2.5; stroke-opacity: 0.78; }
+    .marco-int { fill: none; stroke: #c5a66a; stroke-width: 1; stroke-opacity: 0.35; }
+    .monograma { fill: #ebd7af; }
+    .acento { fill: #d8bb80; }
+    .estrella { fill: #dfc287; }
+    @media (prefers-color-scheme: dark) {
+      .fondo { fill: #1d211b; stroke: #c5a66a; stroke-width: 2; stroke-opacity: 0.45; }
+    }
+  </style>
+  <!-- Fondo squircle oscuro editorial -->
+  <rect class="fondo" x="2" y="2" width="124" height="124" rx="28"/>
+  <!-- Doble borde interior en oro cepillado -->
+  <rect class="marco-ext" x="11" y="11" width="106" height="106" rx="21"/>
+  <rect class="marco-int" x="16" y="16" width="96" height="96" rx="17"/>
+  <!-- Estrella de cuatro puntas que simboliza dirección y norte 2027 -->
+  <path class="estrella" d="M64 23 L66.3 29.7 L73 32 L66.3 34.3 L64 41 L61.7 34.3 L55 32 L61.7 29.7 Z"/>
+  <!-- Monograma V editorial geométrico de inspiración serif -->
+  <path class="monograma" d="M31 44 H51 L51 47.5 L45.5 49 L64 90.5 L82.5 49 L77 47.5 V44 H97 V47.5 L90.8 49.3 L67 102 H61 L37.2 49.3 L31 47.5 Z"/>
+  <!-- Remate sutil de contraste interior en la punta de la V -->
+  <circle class="acento" cx="64" cy="106" r="2.2"/>
+</svg>

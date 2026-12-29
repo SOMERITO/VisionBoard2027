@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Vision Board 2027",
   "short_name": "Vision 2027",
-  "description": "Tu espacio personal para diseñar y ejecutar tu 2027.",
+  "description": "Tu espacio personal para diseñar, visualizar y ejecutar tu 2027 con intención.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -12,8 +12,61 @@
   "theme_color": "#f4f1e9",
   "categories": ["productivity", "lifestyle"],
   "icons": [
-    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Resumen",
+      "short_name": "Resumen",
+      "description": "Abrir tu panel principal e indicadores de 2027",
+      "url": "./#inicio"
+    },
+    {
+      "name": "Mi visión",
+      "short_name": "Visión",
+      "description": "Abrir tu tablero visual de fotografías y frases",
+      "url": "./#vision"
+    },
+    {
+      "name": "Objetivos anuales",
+      "short_name": "Objetivos",
+      "description": "Revisar y actualizar tus metas anuales",
+      "url": "./#goals"
+    },
+    {
+      "name": "Planificador semanal",
+      "short_name": "Semana",
+      "description": "Organizar tus prioridades y tareas de la semana",
+      "url": "./#weekly"
+    }
   ]
 }

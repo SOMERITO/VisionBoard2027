@@ -1,6 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#282c26"/>
-<rect x="48" y="48" width="416" height="416" rx="88" fill="none" stroke="#b99a62" stroke-width="5"/>
-<path d="M132 132h248L256 393z" fill="none" stroke="#e3cfaa" stroke-width="27" stroke-linejoin="round"/>
-<circle cx="256" cy="256" r="16" fill="#b99a62"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Icono de Vision Board 2027">
+  <!-- Isotipo vectorial de alta resolución para PWA e íconos del sistema -->
+  <defs>
+    <linearGradient id="vbFondo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3128"/>
+      <stop offset="100%" stop-color="#1e221b"/>
+    </linearGradient>
+    <linearGradient id="vbOro" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2e1bc"/>
+      <stop offset="52%" stop-color="#d4b475"/>
+      <stop offset="100%" stop-color="#a8884f"/>
+    </linearGradient>
+    <linearGradient id="vbChampan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7ebd0"/>
+      <stop offset="100%" stop-color="#d8be89"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo principal squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#vbFondo)"/>
+  <!-- Órbita editorial sutil de fondo -->
+  <circle cx="256" cy="256" r="186" fill="none" stroke="#d4b475" stroke-width="2" stroke-opacity="0.14"/>
+  <!-- Doble marco dorado interior -->
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="url(#vbOro)" stroke-width="7" stroke-opacity="0.82"/>
+  <rect x="64" y="64" width="384" height="384" rx="68" fill="none" stroke="#d4b475" stroke-width="2.5" stroke-opacity="0.34"/>
+  <!-- Rosa de cuatro puntas: dirección e intención -->
+  <path d="M256 92 L265 119 L292 128 L265 137 L256 164 L247 137 L220 128 L247 119 Z" fill="url(#vbOro)"/>
+  <!-- Puntos cardinales sutiles junto a la estrella -->
+  <circle cx="204" cy="128" r="3.5" fill="#d4b475" fill-opacity="0.5"/>
+  <circle cx="308" cy="128" r="3.5" fill="#d4b475" fill-opacity="0.5"/>
+  <!-- Monograma V editorial geométrico esculpido -->
+  <path d="M124 176 H204 V190 L182 196 L256 362 L330 196 L308 190 V176 H388 V190 L364 197 L268 408 H244 L148 197 L124 190 Z" fill="url(#vbChampan)"/>
+  <!-- Línea horizontal fina de anclaje -->
+  <rect x="218" y="424" width="76" height="3" rx="1.5" fill="#d4b475" fill-opacity="0.55"/>
+  <!-- Punto dorado central bajo el monograma -->
+  <circle cx="256" cy="242" r="10" fill="url(#vbOro)" fill-opacity="0.9"/>
 </svg>
